@@ -8,6 +8,7 @@
         <plural>true</plural>
         <value>בקשות הלוואה</value>
     </caseValues>
+    <gender>Feminine</gender>
     <layouts>
         <layout>Loan Application Layout</layout>
         <sections>

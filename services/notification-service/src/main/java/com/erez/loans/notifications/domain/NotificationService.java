@@ -8,8 +8,9 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.mail.javamail.MimeMessagePreparator;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -25,7 +26,8 @@ public class NotificationService {
     private final NotificationProperties properties;
     private final Clock clock;
 
-    public NotificationService(NotificationRepository repository, NotificationTemplates templates,JavaMailSender mailSender, NotificationProperties properties, Clock clock) {
+    public NotificationService(NotificationRepository repository, NotificationTemplates templates,
+                               JavaMailSender mailSender, NotificationProperties properties, Clock clock) {
         this.repository = repository;
         this.templates = templates;
         this.mailSender = mailSender;
@@ -63,12 +65,7 @@ public class NotificationService {
 
         EmailMessage email = message.get();
         try {
-            SimpleMailMessage mail = new SimpleMailMessage();
-            mail.setFrom(properties.fromAddress());
-            mail.setTo(event.applicantEmail());
-            mail.setSubject(email.subject());
-            mail.setText(email.body());
-            mailSender.send(mail);
+            mailSender.send(mimeMessage(event.applicantEmail(), email));
 
             notification.sent(event.applicantEmail(), email.subject(), email.body(), Instant.now(clock));
             repository.save(notification);
@@ -79,5 +76,20 @@ public class NotificationService {
             repository.save(notification);
             throw new NotificationDeliveryException("Could not email " + event.applicantEmail(), e);
         }
+    }
+
+    /**
+     * Plain text plus an HTML alternative with the language's direction, so Hebrew reads right to left in
+     * every mail client. UTF-8 throughout, including the subject.
+     */
+    MimeMessagePreparator mimeMessage(String to, EmailMessage email) {
+        return mimeMessage -> {
+            MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
+            helper.setFrom(properties.fromAddress());
+            helper.setTo(to);
+            helper.setSubject(email.subject());
+            helper.setText(email.body(), email.html());
+            mimeMessage.setHeader("Content-Language", email.language().code());
+        };
     }
 }

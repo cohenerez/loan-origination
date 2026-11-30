@@ -49,6 +49,7 @@ notifications:
   topic: loan-events
   from-address: ${MAIL_FROM:loans@erez-bank.example}
   bank-name: Erez Bank
+  bank-name-hebrew: בנק ארז
 
 management:
   endpoints:

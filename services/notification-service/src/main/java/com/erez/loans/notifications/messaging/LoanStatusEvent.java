@@ -3,7 +3,7 @@ package com.erez.loans.notifications.messaging;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.math.BigDecimal;
 
-/** A loan status change, as published by the event bridge. Unknown fields are ignored for forward compatibility. */
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record LoanStatusEvent(
         String eventUuid,
@@ -12,6 +12,7 @@ public record LoanStatusEvent(
         String newStatus,
         BigDecimal amount,
         String applicantEmail,
+        String applicantLanguage,
         String occurredAt,
         String replayId) {
 }

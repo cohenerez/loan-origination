@@ -8,6 +8,7 @@
         <plural>true</plural>
         <value>בדיקות אשראי</value>
     </caseValues>
+    <gender>Feminine</gender>
     <layouts>
         <layout>Credit Check Layout</layout>
         <sections>

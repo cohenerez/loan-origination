@@ -11,15 +11,19 @@ import org.junit.jupiter.api.Test;
 class NotificationTemplatesTest {
 
     private final NotificationTemplates templates =
-            new NotificationTemplates(new NotificationProperties("loan-events", "loans@bank.example", "Erez Bank"));
+            new NotificationTemplates(new NotificationProperties("loan-events", "loans@bank.example", "Erez Bank", "בנק ארז"));
 
     private static LoanStatusEvent event(String newStatus) {
         return event("Draft", newStatus);
     }
 
     private static LoanStatusEvent event(String oldStatus, String newStatus) {
+        return event(oldStatus, newStatus, null);
+    }
+
+    private static LoanStatusEvent event(String oldStatus, String newStatus, String language) {
         return new LoanStatusEvent("u-1", "a01di00001O3s0jAAB", oldStatus, newStatus,
-                new BigDecimal("150000"), "dana@example.com", null, null);
+                new BigDecimal("150000"), "dana@example.com", language, null, null);
     }
 
     @Test
@@ -69,6 +73,58 @@ class NotificationTemplatesTest {
         String body = templates.forEvent(event("Rejected")).orElseThrow().body().toLowerCase();
 
         assertThat(body).doesNotContain("score").doesNotContain("tier").contains("loan officer");
+    }
+
+    @Test
+    void hebrewApplicantsGetHebrewEmails() {
+        EmailMessage message = templates.forEvent(event("Pending_Approval", "Approved", "he")).orElseThrow();
+
+        assertThat(message.language()).isEqualTo(Language.HEBREW);
+        assertThat(message.subject()).isEqualTo("ההלוואה שלך בסך $150,000 אושרה");
+        assertThat(message.body()).startsWith("שלום,").contains("#S0JAAB").endsWith("בברכה,\nבנק ארז\n");
+    }
+
+    @Test
+    void everyCustomerFacingStatusHasAHebrewTemplate() {
+        for (String status : new String[] {"Submitted", "Pending_Approval", "Approved", "Rejected", "Funded"}) {
+            EmailMessage message = templates.forEvent(event("Draft", status, "he")).orElseThrow();
+            assertThat(message.language()).as(status).isEqualTo(Language.HEBREW);
+            assertThat(message.subject() + message.body()).as(status)
+                    .doesNotContainIgnoringCase("loan").doesNotContain("Hello").doesNotContain("Erez Bank");
+        }
+    }
+
+    @Test
+    void theSubmittedRulesHoldInHebrewToo() {
+        assertThat(templates.forEvent(event("Draft", "Submitted", "he")).orElseThrow().subject())
+                .isEqualTo("קיבלנו את בקשת ההלוואה שלך #S0JAAB");
+        assertThat(templates.forEvent(event("Pending_Approval", "Submitted", "he")).orElseThrow().subject())
+                .startsWith("נדרשים כמה עדכונים");
+        assertThat(templates.forEvent(event("Scoring", "Submitted", "he"))).isEmpty();
+    }
+
+    @Test
+    void missingOrUnknownLanguagesFallBackToEnglish() {
+        assertThat(templates.forEvent(event("Draft", "Approved", null)).orElseThrow().language())
+                .isEqualTo(Language.ENGLISH);
+        assertThat(templates.forEvent(event("Draft", "Approved", "fr")).orElseThrow().language())
+                .isEqualTo(Language.ENGLISH);
+        assertThat(Language.fromCode("iw")).isEqualTo(Language.HEBREW);
+    }
+
+    @Test
+    void theHtmlPartReadsRightToLeftForHebrew() {
+        String html = templates.forEvent(event("Draft", "Approved", "he")).orElseThrow().html();
+
+        assertThat(html).contains("<html lang=\"he\" dir=\"rtl\">").contains("text-align:right")
+                .contains("<p>שלום,</p>").contains("בברכה,<br>בנק ארז");
+    }
+
+    @Test
+    void theHtmlPartEscapesTheText() {
+        String html = new EmailMessage("s", "Tom & <Jerry>").html();
+
+        assertThat(html).contains("dir=\"ltr\"").contains("<p>Tom &amp; &lt;Jerry&gt;</p>");
     }
 
     @Test
