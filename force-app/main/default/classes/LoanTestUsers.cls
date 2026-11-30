@@ -4,7 +4,10 @@
  */
 @IsTest
 public class LoanTestUsers {
-  /** A copy of the running user's profile with English as its language. */
+  /**
+   * A copy of the running user's profile with English as its language and the Loan_Officer
+   * permission set, which grants the field access that user-mode queries and DML need.
+   */
   public static User english() {
     String unique = String.valueOf(Crypto.getRandomInteger()).replace('-', '');
     User user = new User(
@@ -23,6 +26,16 @@ public class LoanTestUsers {
       LanguageLocaleKey = 'en_US'
     );
     insert user;
+    insert new PermissionSetAssignment(
+      AssigneeId = user.Id,
+      PermissionSetId = [
+        SELECT Id
+        FROM PermissionSet
+        WHERE Name = 'Loan_Officer'
+        LIMIT 1
+      ]
+      .Id
+    );
     return user;
   }
 }

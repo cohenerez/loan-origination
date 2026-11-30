@@ -10,7 +10,7 @@ public with sharing class UserLanguageController {
   /** Changes the running user's own language. The page must reload to show it. */
   @AuraEnabled
   public static String setMyLanguage(String languageKey) {
-    if (!SUPPORTED.contains(languageKey)) {
+    if (!SUPPORTED.contains(languageKey) || !isEnabledInOrg(languageKey)) {
       throw auraError(
         LoanLabels.format(
           System.Label.Loan_Error_LanguageNotSupported,
@@ -26,6 +26,23 @@ public with sharing class UserLanguageController {
       );
     }
     return languageKey;
+  }
+
+  /**
+   * A user can only be set to a language the org displays (Setup > Language Settings).
+   * Translations alone are not enough.
+   */
+  @TestVisible
+  static Boolean isEnabledInOrg(String languageKey) {
+    for (
+      Schema.PicklistEntry entry : User.LanguageLocaleKey.getDescribe()
+        .getPicklistValues()
+    ) {
+      if (entry.getValue() == languageKey && entry.isActive()) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private static AuraHandledException auraError(String message) {
