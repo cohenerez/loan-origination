@@ -408,7 +408,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--ink-soft);
-  text-align: right;
+  text-align: end;
 }
 
 /* ---------- profile tiles ---------- */
@@ -615,14 +615,15 @@
 .timeline {
   position: relative;
   margin: 0;
-  padding: 0 0 0 4px;
+  padding: 0;
+  padding-inline-start: 4px;
   list-style: none;
 }
 
 .timeline::before {
   content: "";
   position: absolute;
-  left: 9px;
+  inset-inline-start: 9px;
   top: 6px;
   bottom: 6px;
   width: 2px;

@@ -148,15 +148,19 @@ private class LoanApplicationControllerTest {
 
   @IsTest
   static void scoringHasNoUserActions() {
-    Assert.isTrue(
-      LoanApplicationController.actionsFor(LoanStatusMachine.SCORING).isEmpty()
-    );
-    Assert.isTrue(
-      LoanApplicationController.actionsFor(LoanStatusMachine.FUNDED).isEmpty()
-    );
-    Assert.isTrue(
-      LoanApplicationController.actionsFor(LoanStatusMachine.REJECTED).isEmpty()
-    );
+    System.runAs(LoanTestUsers.english()) {
+      Assert.isTrue(
+        LoanApplicationController.actionsFor(LoanStatusMachine.SCORING)
+          .isEmpty()
+      );
+      Assert.isTrue(
+        LoanApplicationController.actionsFor(LoanStatusMachine.FUNDED).isEmpty()
+      );
+      Assert.isTrue(
+        LoanApplicationController.actionsFor(LoanStatusMachine.REJECTED)
+          .isEmpty()
+      );
+    }
   }
 
   @IsTest

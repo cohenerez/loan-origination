@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>בדיקת אשראי</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>בדיקות אשראי</value>
+    </caseValues>
+    <layouts>
+        <layout>Credit Check Layout</layout>
+        <sections>
+            <label>מידע</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>תגובה</label>
+            <section>Response</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>מספר בדיקה</nameFieldLabel>
+</CustomObjectTranslation>

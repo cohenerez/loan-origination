@@ -1,4 +1,12 @@
 import { LightningElement, api } from "lwc";
+import PATH_ARIA_LABEL from "@salesforce/label/c.Loan_PathAriaLabel";
+import DRAFT from "@salesforce/label/c.Loan_Path_Draft";
+import SUBMITTED from "@salesforce/label/c.Loan_Path_Submitted";
+import SCORING from "@salesforce/label/c.Loan_Path_Scoring";
+import APPROVAL from "@salesforce/label/c.Loan_Path_Approval";
+import APPROVED from "@salesforce/label/c.Loan_Path_Approved";
+import FUNDED from "@salesforce/label/c.Loan_Path_Funded";
+import REJECTED from "@salesforce/label/c.Loan_Path_Rejected";
 
 const MAIN_FLOW = [
   "Draft",
@@ -11,13 +19,13 @@ const MAIN_FLOW = [
 const REJECTED_FLOW = ["Draft", "Submitted", "Scoring", "Rejected"];
 
 const LABELS = {
-  Draft: "Draft",
-  Submitted: "Submitted",
-  Scoring: "Scoring",
-  Pending_Approval: "Approval",
-  Approved: "Approved",
-  Funded: "Funded",
-  Rejected: "Rejected"
+  Draft: DRAFT,
+  Submitted: SUBMITTED,
+  Scoring: SCORING,
+  Pending_Approval: APPROVAL,
+  Approved: APPROVED,
+  Funded: FUNDED,
+  Rejected: REJECTED
 };
 
 /**
@@ -25,6 +33,8 @@ const LABELS = {
  */
 export default class LoanStatusPath extends LightningElement {
   @api status;
+
+  ariaLabel = PATH_ARIA_LABEL;
 
   get flow() {
     return this.status === "Rejected" ? REJECTED_FLOW : MAIN_FLOW;

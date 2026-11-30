@@ -27,7 +27,7 @@
 
         <div class="hero-top">
           <div class="hero-identity">
-            <p class="eyebrow">Loan application</p>
+            <p class="eyebrow">{labels.loanApplication}</p>
             <h1 class="hero-title" data-id="name">{view.name}</h1>
             <p class="hero-sub">
               <lightning-icon
@@ -39,6 +39,7 @@
             </p>
           </div>
           <div class="hero-badges">
+            <c-loan-language-toggle></c-loan-language-toggle>
             <button
               class={healthChipClass}
               title={healthTitle}
@@ -56,7 +57,7 @@
 
         <div class="hero-figures">
           <div class="figure figure-main">
-            <span class="figure-label">Requested amount</span>
+            <span class="figure-label">{labels.requestedAmount}</span>
             <span class="figure-value">
               <lightning-formatted-number
                 value={view.amount}
@@ -66,11 +67,11 @@
             </span>
           </div>
           <div class="figure">
-            <span class="figure-label">Term</span>
+            <span class="figure-label">{labels.term}</span>
             <span class="figure-value small">{termText}</span>
           </div>
           <div class="figure">
-            <span class="figure-label">Purpose</span>
+            <span class="figure-label">{labels.purpose}</span>
             <span class="figure-value small">{purposeText}</span>
           </div>
         </div>
@@ -86,10 +87,8 @@
         <section class="scoring-banner" role="status">
           <div class="scoring-spinner"></div>
           <div>
-            <p class="scoring-title">Credit scoring in progress</p>
-            <p class="scoring-sub">
-              Contacting the scoring service. This page updates automatically.
-            </p>
+            <p class="scoring-title">{labels.scoringBannerTitle}</p>
+            <p class="scoring-sub">{labels.scoringBannerText}</p>
           </div>
           <div class="shimmer"></div>
         </section>
@@ -99,7 +98,7 @@
       <div class="grid">
         <section class="card">
           <header class="card-header">
-            <h2>Credit assessment</h2>
+            <h2>{labels.creditAssessment}</h2>
             <span class={tierBadgeClass}>{tierBadgeText}</span>
           </header>
           <c-loan-score-gauge
@@ -108,11 +107,11 @@
           ></c-loan-score-gauge>
           <dl class="facts">
             <div class="fact">
-              <dt>Approval level</dt>
+              <dt>{labels.approvalLevel}</dt>
               <dd>{approvalLevelText}</dd>
             </div>
             <div class="fact">
-              <dt>Decision</dt>
+              <dt>{labels.decision}</dt>
               <dd data-id="decision">{decisionText}</dd>
             </div>
           </dl>
@@ -120,7 +119,7 @@
 
         <section class="card">
           <header class="card-header">
-            <h2>Loan profile</h2>
+            <h2>{labels.loanProfile}</h2>
           </header>
           <div class="tiles">
             <div class="tile">
@@ -130,7 +129,7 @@
                   size="x-small"
                 ></lightning-icon>
               </span>
-              <span class="tile-label">Monthly income</span>
+              <span class="tile-label">{labels.monthlyIncome}</span>
               <span class="tile-value">
                 <lightning-formatted-number
                   value={view.monthlyIncome}
@@ -146,7 +145,7 @@
                   size="x-small"
                 ></lightning-icon>
               </span>
-              <span class="tile-label">Loan-to-income</span>
+              <span class="tile-label">{labels.loanToIncome}</span>
               <span class={loanToIncomeClass}>{loanToIncomeText}</span>
             </div>
             <div class="tile">
@@ -156,7 +155,7 @@
                   size="x-small"
                 ></lightning-icon>
               </span>
-              <span class="tile-label">Submitted</span>
+              <span class="tile-label">{labels.submitted}</span>
               <span class="tile-value small">
                 <template lwc:if={view.submittedDate}>
                   <lightning-formatted-date-time
@@ -166,7 +165,7 @@
                     year="numeric"
                   ></lightning-formatted-date-time>
                 </template>
-                <template lwc:else>Not yet</template>
+                <template lwc:else>{labels.notYet}</template>
               </span>
             </div>
             <div class="tile">
@@ -176,7 +175,7 @@
                   size="x-small"
                 ></lightning-icon>
               </span>
-              <span class="tile-label">Decided</span>
+              <span class="tile-label">{labels.decided}</span>
               <span class="tile-value small">
                 <template lwc:if={view.decisionDate}>
                   <lightning-formatted-date-time
@@ -186,7 +185,7 @@
                     year="numeric"
                   ></lightning-formatted-date-time>
                 </template>
-                <template lwc:else>Pending</template>
+                <template lwc:else>{labels.pending}</template>
               </span>
             </div>
           </div>
@@ -197,7 +196,7 @@
       <template lwc:if={hasActions}>
         <section class="card actions-card">
           <header class="card-header">
-            <h2>Next steps</h2>
+            <h2>{labels.nextSteps}</h2>
           </header>
           <div class="actions">
             <template for:each={actions} for:item="action">
@@ -225,9 +224,9 @@
                 label={reasonLabel}
                 value={reason}
                 onchange={handleReasonChange}
-                placeholder="Explain the decision. The applicant's file keeps this reason."
+                placeholder={labels.reasonPlaceholder}
                 max-length="255"
-                message-when-value-missing="Please enter a reason."
+                message-when-value-missing={labels.reasonRequired}
               ></lightning-textarea>
               <template lwc:if={reasonError}>
                 <p class="reason-error" data-id="reason-error">{reasonError}</p>
@@ -239,7 +238,7 @@
                   disabled={busy}
                   onclick={cancelReason}
                 >
-                  Cancel
+                  {labels.cancel}
                 </button>
                 <button
                   class="action action-danger"
@@ -247,7 +246,7 @@
                   disabled={busy}
                   onclick={confirmReason}
                 >
-                  Confirm {pendingAction.label}
+                  {confirmText}
                 </button>
               </div>
             </div>
@@ -255,7 +254,7 @@
 
           <template lwc:if={busy}>
             <lightning-spinner
-              alternative-text="Saving"
+              alternative-text={labels.saving}
               size="small"
             ></lightning-spinner>
           </template>
@@ -279,7 +278,7 @@
       <!-- Scoring history -->
       <section class="card">
         <header class="card-header">
-          <h2>Scoring history</h2>
+          <h2>{labels.scoringHistory}</h2>
           <span class="count">{checksCountText}</span>
         </header>
         <template lwc:if={hasChecks}>
@@ -289,7 +288,7 @@
                 <span class="timeline-dot"></span>
                 <div class="timeline-body">
                   <div class="timeline-row">
-                    <span class="timeline-status">{check.status}</span>
+                    <span class="timeline-status">{check.statusLabel}</span>
                     <span class="timeline-score">{check.scoreText}</span>
                   </div>
                   <div class="timeline-meta">
@@ -317,10 +316,7 @@
               icon-name="utility:chart"
               size="small"
             ></lightning-icon>
-            <p>
-              No scoring runs yet. Every call to the scoring service appears
-              here.
-            </p>
+            <p>{labels.noScoringRuns}</p>
           </div>
         </template>
       </section>

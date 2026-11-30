@@ -257,7 +257,7 @@
   border-radius: 14px;
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #ffffff, #f8fafc);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     transform 0.2s ease,
@@ -353,7 +353,7 @@
 }
 
 .num {
-  text-align: right;
+  text-align: end;
 }
 
 .cell-name {
@@ -467,7 +467,7 @@
     display: none;
   }
   .num {
-    text-align: left;
+    text-align: start;
   }
 }
 

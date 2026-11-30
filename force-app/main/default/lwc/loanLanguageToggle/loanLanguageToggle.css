@@ -1,0 +1,47 @@
+/* Sits on the dark hero of the pipeline and the record page */
+.switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.option {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.option:hover {
+  color: #ffffff;
+}
+
+.option-active {
+  background: #ffffff;
+  color: #0f172a;
+  cursor: default;
+}
+
+.option-active:hover {
+  color: #0f172a;
+}
+
+.option:disabled {
+  cursor: progress;
+}
+
+.option:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}

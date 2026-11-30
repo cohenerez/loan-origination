@@ -1,0 +1,18 @@
+<template>
+  <div class="switch" role="group" aria-label={labels.language}>
+    <template for:each={options} for:item="option">
+      <button
+        key={option.key}
+        class={option.className}
+        type="button"
+        lang={option.lang}
+        data-key={option.key}
+        aria-pressed={option.pressed}
+        disabled={busy}
+        onclick={handleClick}
+      >
+        {option.label}
+      </button>
+    </template>
+  </div>
+</template>

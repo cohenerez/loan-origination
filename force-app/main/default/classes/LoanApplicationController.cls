@@ -1,8 +1,3 @@
-/**
- * Backend for the loanCommandCenter Lightning Web Component.
- * Returns one view model per application (details, credit results, scoring history and the
- * actions the current user may take) and performs status changes through the state machine.
- */
 public with sharing class LoanApplicationController {
   public class LoanAction {
     @AuraEnabled
@@ -25,6 +20,8 @@ public with sharing class LoanApplicationController {
     public String name;
     @AuraEnabled
     public String status;
+    @AuraEnabled
+    public String statusLabel;
     @AuraEnabled
     public Decimal score;
     @AuraEnabled
@@ -102,7 +99,7 @@ public with sharing class LoanApplicationController {
       WITH USER_MODE
     ];
     if (loans.isEmpty()) {
-      throw auraError('Loan application not found or not accessible.');
+      throw auraError(System.Label.Loan_Error_NotFound);
     }
     Loan_Application__c loan = loans[0];
 
@@ -110,17 +107,17 @@ public with sharing class LoanApplicationController {
     view.id = loan.Id;
     view.name = loan.Name;
     view.status = loan.Status__c;
-    view.statusLabel = label(loan.Status__c);
+    view.statusLabel = LoanLabels.status(loan.Status__c);
     view.applicantName = loan.Applicant__r?.Name;
     view.amount = loan.Amount__c;
     view.termMonths = loan.Term_Months__c;
     view.monthlyIncome = loan.Monthly_Income__c;
     view.loanToIncome = loan.Loan_To_Income_Ratio__c;
-    view.purpose = loan.Purpose__c;
+    view.purpose = LoanLabels.purpose(loan.Purpose__c);
     view.creditScore = loan.Credit_Score__c;
     view.riskTier = loan.Risk_Tier__c;
     view.approvalLevel = loan.Approval_Level__c;
-    view.approvalLevelLabel = label(loan.Approval_Level__c);
+    view.approvalLevelLabel = LoanLabels.approvalLevel(loan.Approval_Level__c);
     view.decisionReason = loan.Decision_Reason__c;
     view.submittedDate = loan.Submitted_Date__c;
     view.decisionDate = loan.Decision_Date__c;
@@ -142,19 +139,20 @@ public with sharing class LoanApplicationController {
       WITH USER_MODE
     ];
     if (loans.isEmpty()) {
-      throw auraError('Loan application not found or not accessible.');
+      throw auraError(System.Label.Loan_Error_NotFound);
     }
     String currentStatus = loans[0].Status__c;
     LoanAction action = actionFor(currentStatus, targetStatus);
     if (action == null) {
       throw auraError(
-        'This action isn\'t available while the application is ' +
-          label(currentStatus) +
-          '.'
+        LoanLabels.format(
+          System.Label.Loan_Error_ActionNotAvailable,
+          LoanLabels.status(currentStatus)
+        )
       );
     }
     if (action.requiresReason && String.isBlank(reason)) {
-      throw auraError('Please enter a reason.');
+      throw auraError(System.Label.Loan_ReasonRequired);
     }
 
     Loan_Application__c change = new Loan_Application__c(
@@ -194,10 +192,6 @@ public with sharing class LoanApplicationController {
     return actions;
   }
 
-  /**
-   * The user-facing action for a transition, or null when the transition isn't allowed or belongs
-   * to the system: everything that leaves Scoring is decided by the credit scoring job.
-   */
   @TestVisible
   static LoanAction actionFor(String fromStatus, String toStatus) {
     if (
@@ -213,7 +207,7 @@ public with sharing class LoanApplicationController {
     ) {
       return action(
         toStatus,
-        'Submit application',
+        System.Label.Loan_Action_Submit,
         'primary',
         'utility:send',
         1
@@ -225,7 +219,7 @@ public with sharing class LoanApplicationController {
     ) {
       return action(
         toStatus,
-        'Return for changes',
+        System.Label.Loan_Action_Return,
         'neutral',
         'utility:undo',
         3
@@ -234,19 +228,25 @@ public with sharing class LoanApplicationController {
     if (toStatus == LoanStatusMachine.SCORING) {
       return action(
         toStatus,
-        'Run credit scoring',
+        System.Label.Loan_Action_RunScoring,
         'primary',
         'utility:flash',
         1
       );
     }
     if (toStatus == LoanStatusMachine.APPROVED) {
-      return action(toStatus, 'Approve', 'success', 'utility:check', 1);
+      return action(
+        toStatus,
+        System.Label.Loan_Action_Approve,
+        'success',
+        'utility:check',
+        1
+      );
     }
     if (toStatus == LoanStatusMachine.REJECTED) {
       LoanAction reject = action(
         toStatus,
-        'Reject',
+        System.Label.Loan_Action_Reject,
         'danger',
         'utility:close',
         2
@@ -257,14 +257,20 @@ public with sharing class LoanApplicationController {
     if (toStatus == LoanStatusMachine.FUNDED) {
       return action(
         toStatus,
-        'Mark as funded',
+        System.Label.Loan_Action_Fund,
         'primary',
         'utility:moneybag',
         1
       );
     }
     if (toStatus == LoanStatusMachine.DRAFT) {
-      return action(toStatus, 'Back to draft', 'neutral', 'utility:edit', 3);
+      return action(
+        toStatus,
+        System.Label.Loan_Action_BackToDraft,
+        'neutral',
+        'utility:edit',
+        3
+      );
     }
     return null;
   }
@@ -307,6 +313,7 @@ public with sharing class LoanApplicationController {
       view.id = check.Id;
       view.name = check.Name;
       view.status = check.Status__c;
+      view.statusLabel = LoanLabels.checkStatus(check.Status__c);
       view.score = check.Score__c;
       view.responseTimeMs = check.Response_Time_Ms__c;
       view.errorMessage = check.Error_Message__c;
@@ -315,10 +322,6 @@ public with sharing class LoanApplicationController {
       views.add(view);
     }
     return views;
-  }
-
-  private static String label(String apiValue) {
-    return apiValue == null ? null : apiValue.replace('_', ' ');
   }
 
   private static AuraHandledException auraError(String message) {

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** The application starts without Salesforce when the subscription is switched off. */
+
 @SpringBootTest(properties = {
         "bridge.subscription-enabled=false",
         "spring.kafka.admin.auto-create=false",

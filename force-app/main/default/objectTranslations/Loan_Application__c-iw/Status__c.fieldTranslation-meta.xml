@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>סטטוס</label>
+    <name>Status__c</name>
+    <picklistValues>
+        <masterLabel>Draft</masterLabel>
+        <translation>טיוטה</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Submitted</masterLabel>
+        <translation>הוגשה</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Scoring</masterLabel>
+        <translation>בדירוג</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending Approval</masterLabel>
+        <translation>ממתינה לאישור</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Approved</masterLabel>
+        <translation>אושרה</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Rejected</masterLabel>
+        <translation>נדחתה</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Funded</masterLabel>
+        <translation>הועמדה</translation>
+    </picklistValues>
+</CustomFieldTranslation>
