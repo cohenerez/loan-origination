@@ -16,11 +16,12 @@
         <span class="tier" style={tierStyle} data-id="tier">{tierText}</span>
       </template>
       <template lwc:else>
-        <span class="empty" data-id="empty">Not scored yet</span>
-        <span class="empty-hint">Run credit scoring to see the result</span>
+        <span class="empty" data-id="empty">{labels.notScoredYet}</span>
+        <span class="empty-hint">{labels.runScoringHint}</span>
       </template>
     </div>
-    <div class="scale">
+    <!-- The arc runs from 300 on the left to 850 on the right in every language -->
+    <div class="scale" dir="ltr">
       <span>300</span>
       <span>850</span>
     </div>

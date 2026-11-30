@@ -35,9 +35,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * Runs the subscriber against an in-process fake of the Salesforce Pub/Sub API.
- */
+
 class LoanEventSubscriberTest {
 
     private static final ByteString REPLAY_1 = ByteString.copyFromUtf8("replay-1");

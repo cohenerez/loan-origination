@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customApplications>
+        <label>העמדת הלוואות</label>
+        <name>Loan_Origination</name>
+    </customApplications>
+    <customLabels>
+        <label>בקשת הלוואה</label>
+        <name>Loan_LoanApplication</name>
+    </customLabels>
+    <customLabels>
+        <label>סכום מבוקש</label>
+        <name>Loan_RequestedAmount</name>
+    </customLabels>
+    <customLabels>
+        <label>תקופה</label>
+        <name>Loan_Term</name>
+    </customLabels>
+    <customLabels>
+        <label>מטרה</label>
+        <name>Loan_Purpose</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג אשראי מתבצע</label>
+        <name>Loan_ScoringBannerTitle</name>
+    </customLabels>
+    <customLabels>
+        <label>פונים לשירות דירוג האשראי. הדף יתעדכן אוטומטית.</label>
+        <name>Loan_ScoringBannerText</name>
+    </customLabels>
+    <customLabels>
+        <label>הערכת אשראי</label>
+        <name>Loan_CreditAssessment</name>
+    </customLabels>
+    <customLabels>
+        <label>דרג אישור</label>
+        <name>Loan_ApprovalLevel</name>
+    </customLabels>
+    <customLabels>
+        <label>החלטה</label>
+        <name>Loan_Decision</name>
+    </customLabels>
+    <customLabels>
+        <label>פרופיל ההלוואה</label>
+        <name>Loan_LoanProfile</name>
+    </customLabels>
+    <customLabels>
+        <label>הכנסה חודשית</label>
+        <name>Loan_MonthlyIncome</name>
+    </customLabels>
+    <customLabels>
+        <label>יחס הלוואה להכנסה</label>
+        <name>Loan_LoanToIncome</name>
+    </customLabels>
+    <customLabels>
+        <label>הוגשה</label>
+        <name>Loan_Submitted</name>
+    </customLabels>
+    <customLabels>
+        <label>עדיין לא</label>
+        <name>Loan_NotYet</name>
+    </customLabels>
+    <customLabels>
+        <label>הוחלט</label>
+        <name>Loan_Decided</name>
+    </customLabels>
+    <customLabels>
+        <label>ממתין</label>
+        <name>Loan_Pending</name>
+    </customLabels>
+    <customLabels>
+        <label>הצעדים הבאים</label>
+        <name>Loan_NextSteps</name>
+    </customLabels>
+    <customLabels>
+        <label>יש לפרט את סיבת ההחלטה. הסיבה נשמרת בתיק המבקש.</label>
+        <name>Loan_ReasonPlaceholder</name>
+    </customLabels>
+    <customLabels>
+        <label>יש להזין סיבה.</label>
+        <name>Loan_ReasonRequired</name>
+    </customLabels>
+    <customLabels>
+        <label>ביטול</label>
+        <name>Loan_Cancel</name>
+    </customLabels>
+    <customLabels>
+        <label>אישור: {0}</label>
+        <name>Loan_ConfirmAction</name>
+    </customLabels>
+    <customLabels>
+        <label>שמירה מתבצעת</label>
+        <name>Loan_Saving</name>
+    </customLabels>
+    <customLabels>
+        <label>היסטוריית דירוג</label>
+        <name>Loan_ScoringHistory</name>
+    </customLabels>
+    <customLabels>
+        <label>עדיין אין הרצות דירוג. כל פנייה לשירות הדירוג תופיע כאן.</label>
+        <name>Loan_NoScoringRuns</name>
+    </customLabels>
+    <customLabels>
+        <label>שגיאה לא ידועה</label>
+        <name>Loan_UnknownError</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג האשראי נכשל</label>
+        <name>Loan_ScoringFailedTitle</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג האשראי הושלם</label>
+        <name>Loan_ScoringCompleteTitle</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >לא ניתן היה להתחבר לשירות הדירוג. יש לבדוק את היסטוריית הדירוג ולנסות שוב.</label>
+        <name>Loan_ScoringFailedMessage</name>
+    </customLabels>
+    <customLabels>
+        <label>הסטטוס של {0} הוא כעת: {1}.</label>
+        <name>Loan_StatusChangedMessage</name>
+    </customLabels>
+    <customLabels>
+        <label>הפעולה נכשלה: {0}</label>
+        <name>Loan_ActionFailed</name>
+    </customLabels>
+    <customLabels>
+        <label>לא נבחר מבקש</label>
+        <name>Loan_NoApplicant</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} חודשים</label>
+        <name>Loan_TermMonths</name>
+    </customLabels>
+    <customLabels>
+        <label>שירות הדירוג זמין · {0} ms</label>
+        <name>Loan_HealthOnline</name>
+    </customLabels>
+    <customLabels>
+        <label>שירות הדירוג אינו זמין</label>
+        <name>Loan_HealthOffline</name>
+    </customLabels>
+    <customLabels>
+        <label>בדיקת שירות הדירוג…</label>
+        <name>Loan_HealthChecking</name>
+    </customLabels>
+    <customLabels>
+        <label>יש ללחוץ כדי לבדוק שוב את שירות הדירוג</label>
+        <name>Loan_HealthRecheck</name>
+    </customLabels>
+    <customLabels>
+        <label>דרגת סיכון {0}</label>
+        <name>Loan_RiskTierBadge</name>
+    </customLabels>
+    <customLabels>
+        <label>לא דורג</label>
+        <name>Loan_NotScored</name>
+    </customLabels>
+    <customLabels>
+        <label>ממתין לאישור: {0}</label>
+        <name>Loan_AwaitingApproval</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג בתהליך</label>
+        <name>Loan_ScoringInProgress</name>
+    </customLabels>
+    <customLabels>
+        <label>סיבה ל{0}</label>
+        <name>Loan_ReasonFor</name>
+    </customLabels>
+    <customLabels>
+        <label>החלטה</label>
+        <name>Loan_DecisionWord</name>
+    </customLabels>
+    <customLabels>
+        <label>ההלוואה הועמדה</label>
+        <name>Loan_LoanFunded</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה נדחתה</label>
+        <name>Loan_ApplicationRejected</name>
+    </customLabels>
+    <customLabels>
+        <label>הכספים שוחררו. הבקשה סגורה.</label>
+        <name>Loan_FundedClosed</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה סגורה.</label>
+        <name>Loan_ApplicationClosed</name>
+    </customLabels>
+    <customLabels>
+        <label>ציון {0}</label>
+        <name>Loan_ScoreValue</name>
+    </customLabels>
+    <customLabels>
+        <label>הרצה אחת</label>
+        <name>Loan_RunsOne</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} הרצות</label>
+        <name>Loan_RunsMany</name>
+    </customLabels>
+    <customLabels>
+        <label>התקדמות הבקשה</label>
+        <name>Loan_PathAriaLabel</name>
+    </customLabels>
+    <customLabels>
+        <label>טיוטה</label>
+        <name>Loan_Path_Draft</name>
+    </customLabels>
+    <customLabels>
+        <label>הוגשה</label>
+        <name>Loan_Path_Submitted</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג</label>
+        <name>Loan_Path_Scoring</name>
+    </customLabels>
+    <customLabels>
+        <label>אישור</label>
+        <name>Loan_Path_Approval</name>
+    </customLabels>
+    <customLabels>
+        <label>אושרה</label>
+        <name>Loan_Path_Approved</name>
+    </customLabels>
+    <customLabels>
+        <label>הועמדה</label>
+        <name>Loan_Path_Funded</name>
+    </customLabels>
+    <customLabels>
+        <label>נדחתה</label>
+        <name>Loan_Path_Rejected</name>
+    </customLabels>
+    <customLabels>
+        <label>טרם דורג</label>
+        <name>Loan_NotScoredYet</name>
+    </customLabels>
+    <customLabels>
+        <label>יש להריץ דירוג אשראי כדי לראות את התוצאה</label>
+        <name>Loan_RunScoringHint</name>
+    </customLabels>
+    <customLabels>
+        <label>דורג</label>
+        <name>Loan_Scored</name>
+    </customLabels>
+    <customLabels>
+        <label>דרגה {0} · {1}</label>
+        <name>Loan_TierText</name>
+    </customLabels>
+    <customLabels>
+        <label>מצוין</label>
+        <name>Loan_Tier_Excellent</name>
+    </customLabels>
+    <customLabels>
+        <label>טוב</label>
+        <name>Loan_Tier_Good</name>
+    </customLabels>
+    <customLabels>
+        <label>סביר</label>
+        <name>Loan_Tier_Fair</name>
+    </customLabels>
+    <customLabels>
+        <label>חלש</label>
+        <name>Loan_Tier_Poor</name>
+    </customLabels>
+    <customLabels>
+        <label>העמדת הלוואות</label>
+        <name>Loan_Eyebrow</name>
+    </customLabels>
+    <customLabels>
+        <label>סקירת הבקשות</label>
+        <name>Loan_PipelineOverview</name>
+    </customLabels>
+    <customLabels>
+        <label>רענון</label>
+        <name>Loan_Refresh</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשה חדשה</label>
+        <name>Loan_NewApplication</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשות פתוחות</label>
+        <name>Loan_OpenPipeline</name>
+    </customLabels>
+    <customLabels>
+        <label>ממתינות לאישור</label>
+        <name>Loan_AwaitingApprovalKpi</name>
+    </customLabels>
+    <customLabels>
+        <label>מנהל סניף או ועדה</label>
+        <name>Loan_BranchOrCommittee</name>
+    </customLabels>
+    <customLabels>
+        <label>שיעור אישור</label>
+        <name>Loan_ApprovalRate</name>
+    </customLabels>
+    <customLabels>
+        <label>ציון אשראי ממוצע</label>
+        <name>Loan_AverageScore</name>
+    </customLabels>
+    <customLabels>
+        <label>בבקשות שדורגו</label>
+        <name>Loan_AcrossScored</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשות לפי שלב</label>
+        <name>Loan_PipelineByStage</name>
+    </customLabels>
+    <customLabels>
+        <label>יש ללחוץ על שלב כדי לסנן</label>
+        <name>Loan_ClickStageToFilter</name>
+    </customLabels>
+    <customLabels>
+        <label>הצגת הכול</label>
+        <name>Loan_ShowAll</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשה</label>
+        <name>Loan_Col_Application</name>
+    </customLabels>
+    <customLabels>
+        <label>מבקש</label>
+        <name>Loan_Col_Applicant</name>
+    </customLabels>
+    <customLabels>
+        <label>סכום</label>
+        <name>Loan_Col_Amount</name>
+    </customLabels>
+    <customLabels>
+        <label>סטטוס</label>
+        <name>Loan_Col_Status</name>
+    </customLabels>
+    <customLabels>
+        <label>ציון</label>
+        <name>Loan_Col_Score</name>
+    </customLabels>
+    <customLabels>
+        <label>עודכן</label>
+        <name>Loan_Col_Updated</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשה פתוחה אחת</label>
+        <name>Loan_OpenOne</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} בקשות פתוחות</label>
+        <name>Loan_OpenMany</name>
+    </customLabels>
+    <customLabels>
+        <label>עדיין אין החלטות</label>
+        <name>Loan_NoDecisions</name>
+    </customLabels>
+    <customLabels>
+        <label>מתוך {0} שהוחלטו</label>
+        <name>Loan_OfDecided</name>
+    </customLabels>
+    <customLabels>
+        <label>טעינת הבקשות…</label>
+        <name>Loan_LoadingPipeline</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשה אחת בסך הכול</label>
+        <name>Loan_TotalOne</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} בקשות בסך הכול</label>
+        <name>Loan_TotalMany</name>
+    </customLabels>
+    <customLabels>
+        <label>עדיין אין בקשות</label>
+        <name>Loan_NoApplicationsYet</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשות אחרונות</label>
+        <name>Loan_RecentApplications</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשות אחרונות · {0}</label>
+        <name>Loan_RecentInStage</name>
+    </customLabels>
+    <customLabels>
+        <label>אין בקשות אחרונות בשלב זה.</label>
+        <name>Loan_NoRecentInStage</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >עדיין אין בקשות. אפשר ליצור את הראשונה בלחיצה על בקשה חדשה.</label>
+        <name>Loan_NoApplicationsCreate</name>
+    </customLabels>
+    <customLabels>
+        <label>שפה</label>
+        <name>Loan_LanguageSwitch</name>
+    </customLabels>
+    <customLabels>
+        <label>לא ניתן היה להחליף את השפה</label>
+        <name>Loan_LanguageSwitchFailed</name>
+    </customLabels>
+    <customLabels>
+        <label>השפה אינה נתמכת: {0}</label>
+        <name>Loan_Error_LanguageNotSupported</name>
+    </customLabels>
+    <customLabels>
+        <label>הגשת הבקשה</label>
+        <name>Loan_Action_Submit</name>
+    </customLabels>
+    <customLabels>
+        <label>החזרה לתיקונים</label>
+        <name>Loan_Action_Return</name>
+    </customLabels>
+    <customLabels>
+        <label>הרצת דירוג אשראי</label>
+        <name>Loan_Action_RunScoring</name>
+    </customLabels>
+    <customLabels>
+        <label>אישור</label>
+        <name>Loan_Action_Approve</name>
+    </customLabels>
+    <customLabels>
+        <label>דחייה</label>
+        <name>Loan_Action_Reject</name>
+    </customLabels>
+    <customLabels>
+        <label>סימון כהועמדה</label>
+        <name>Loan_Action_Fund</name>
+    </customLabels>
+    <customLabels>
+        <label>החזרה לטיוטה</label>
+        <name>Loan_Action_BackToDraft</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשת ההלוואה לא נמצאה או שאין גישה אליה.</label>
+        <name>Loan_Error_NotFound</name>
+    </customLabels>
+    <customLabels>
+        <label>הפעולה אינה זמינה כשהבקשה בסטטוס {0}.</label>
+        <name>Loan_Error_ActionNotAvailable</name>
+    </customLabels>
+    <customLabels>
+        <label>בקשה חדשה חייבת להתחיל בסטטוס טיוטה או הוגשה.</label>
+        <name>Loan_Error_InitialStatus</name>
+    </customLabels>
+    <customLabels>
+        <label>לא ניתן לשנות את הסטטוס מ-{0} ל-{1}. מותר: {2}.</label>
+        <name>Loan_Error_InvalidTransition</name>
+    </customLabels>
+    <customLabels>
+        <label>אין (סטטוס סופי)</label>
+        <name>Loan_Error_FinalStatus</name>
+    </customLabels>
+    <customLabels>
+        <label>יש להזין סיבה לדחיית הבקשה.</label>
+        <name>Loan_Error_ReasonRequired</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >לא ניתן לשנות את פרטי ההלוואה כשהבקשה בסטטוס {0}. יש להחזיר אותה תחילה לסטטוס הוגשה.</label>
+        <name>Loan_Error_DetailsLocked</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >תוצאות האשראי נקבעות על ידי שירות דירוג האשראי ולא ניתן לערוך אותן.</label>
+        <name>Loan_Error_CreditResultsLocked</name>
+    </customLabels>
+    <customLabels>
+        <label>לא נמצאה בקשת הלוואה התואמת ל-"{0}".</label>
+        <name>Loan_Diag_NotFound</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה היא טיוטה וטרם הוגשה.</label>
+        <name>Loan_Diag_DraftReady</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה היא טיוטה וחסרים בה פרטים הנדרשים לפני הגשתה.</label>
+        <name>Loan_Diag_DraftMissing</name>
+    </customLabels>
+    <customLabels>
+        <label>על פקיד ההלוואות ללחוץ על "הגשת הבקשה".</label>
+        <name>Loan_Diag_NextSubmit</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >על פקיד ההלוואות להשלים את הפרטים החסרים ולאחר מכן ללחוץ על "הגשת הבקשה".</label>
+        <name>Loan_Diag_NextCompleteAndSubmit</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג האשראי נכשל לפני {0}, ולכן הבקשה חזרה לסטטוס הוגשה.</label>
+        <name>Loan_Diag_ScoringFailed</name>
+    </customLabels>
+    <customLabels>
+        <label>ניסיון הדירוג האחרון: {0}</label>
+        <name>Loan_Diag_LastAttempt</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >יש לתקן את הגורם שלמעלה, ולאחר מכן על פקיד ההלוואות ללחוץ על "הרצת דירוג אשראי" כדי לנסות שוב.</label>
+        <name>Loan_Diag_NextFixAndRetry</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה הוגשה לפני {0} וממתינה להפעלת דירוג האשראי.</label>
+        <name>Loan_Diag_WaitingForScoring</name>
+    </customLabels>
+    <customLabels>
+        <label>על פקיד ההלוואות ללחוץ על "הרצת דירוג אשראי".</label>
+        <name>Loan_Diag_NextRunScoring</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג האשראי מתבצע כעת; בדרך כלל הוא מסתיים תוך שניות.</label>
+        <name>Loan_Diag_ScoringRunning</name>
+    </customLabels>
+    <customLabels>
+        <label>אין צורך בפעולה. אפשר לבדוק שוב בעוד דקה.</label>
+        <name>Loan_Diag_NextCheckAgain</name>
+    </customLabels>
+    <customLabels>
+        <label>דירוג האשראי החל לפני {0} ולא התקבלה תוצאה.</label>
+        <name>Loan_Diag_ScoringNoResult</name>
+    </customLabels>
+    <customLabels>
+        <label>משימת הדירוג ברקע לא הסתיימה.</label>
+        <name>Loan_Diag_JobDidNotFinish</name>
+    </customLabels>
+    <customLabels>
+        <label>שירות הדירוג אינו מגיב כעת.</label>
+        <name>Loan_Diag_ServiceDown</name>
+    </customLabels>
+    <customLabels>
+        <label>שירות הדירוג אינו מגיב כעת: {0}</label>
+        <name>Loan_Diag_ServiceDownWithError</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >על מנהל המערכת לבדוק את CreditScoringJob תחת Setup &gt; Apex Jobs ואת שירות הדירוג, ולאחר מכן להחזיר את הבקשה לסטטוס הוגשה כדי לנסות שוב.</label>
+        <name>Loan_Diag_NextAdminCheckJob</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >הבקשה עברה דירוג אשראי (ציון {0}) וממתינה להחלטת {1} כבר {2}.</label>
+        <name>Loan_Diag_WaitingForApprover</name>
+    </customLabels>
+    <customLabels>
+        <label>נדרשת החלטה של {0}.</label>
+        <name>Loan_Diag_NeedsDecision</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} מתוך {1} מסמכים טרם אומתו.</label>
+        <name>Loan_Diag_UnverifiedDocs</name>
+    </customLabels>
+    <customLabels>
+        <label>על {0} לאשר או לדחות את הבקשה.</label>
+        <name>Loan_Diag_NextApprover</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה אושרה וממתינה להעמדת ההלוואה כבר {0}.</label>
+        <name>Loan_Diag_WaitingForFunding</name>
+    </customLabels>
+    <customLabels>
+        <label>על מחלקת התפעול לשחרר את הכספים ולסמן את ההלוואה כהועמדה.</label>
+        <name>Loan_Diag_NextFund</name>
+    </customLabels>
+    <customLabels>
+        <label>ההלוואה הועמדה והבקשה סגורה.</label>
+        <name>Loan_Diag_Funded</name>
+    </customLabels>
+    <customLabels>
+        <label>אין צורך בפעולה.</label>
+        <name>Loan_Diag_NoAction</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה נדחתה.</label>
+        <name>Loan_Diag_Rejected</name>
+    </customLabels>
+    <customLabels>
+        <label>הבקשה נדחתה: {0}</label>
+        <name>Loan_Diag_RejectedWithReason</name>
+    </customLabels>
+    <customLabels>
+        <label>אין צורך בפעולה. כדי להגיש שוב יש לפתוח בקשה חדשה.</label>
+        <name>Loan_Diag_NextNewApplication</name>
+    </customLabels>
+    <customLabels>
+        <label>לבקשה סטטוס לא מוכר: {0}.</label>
+        <name>Loan_Diag_UnknownStatus</name>
+    </customLabels>
+    <customLabels>
+        <label>על מנהל המערכת לבדוק את הרשומה.</label>
+        <name>Loan_Diag_NextAdminCheckRecord</name>
+    </customLabels>
+    <customLabels>
+        <label>הסכום המבוקש חסר.</label>
+        <name>Loan_Diag_MissingAmount</name>
+    </customLabels>
+    <customLabels>
+        <label>ההכנסה החודשית חסרה, ולכן לא ניתן להריץ דירוג אשראי.</label>
+        <name>Loan_Diag_MissingIncome</name>
+    </customLabels>
+    <customLabels>
+        <label>לא משויך מבקש לבקשה.</label>
+        <name>Loan_Diag_NoApplicant</name>
+    </customLabels>
+    <customLabels>
+        <label>למבקש אין כתובת דוא"ל, ולכן לא יקבל עדכוני סטטוס.</label>
+        <name>Loan_Diag_NoApplicantEmail</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >שירות הדירוג דחה את מפתח ה-API: ערך ApiKey ב-External Credential בשם Credit_Scoring אינו תואם לשירות.</label>
+        <name>Loan_Diag_ApiKeyRejected</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >שירות הדירוג לא ענה בזמן; כעת הוא מגיב, ולכן ניסיון חוזר אמור להצליח.</label>
+        <name>Loan_Diag_TimeoutNowUp</name>
+    </customLabels>
+    <customLabels>
+        <label
+    >שירות הדירוג מגיב כעת, ולכן הכשל היה כנראה זמני וניסיון חוזר אמור להצליח.</label>
+        <name>Loan_Diag_TemporaryFailure</name>
+    </customLabels>
+    <customLabels>
+        <label>שירות הדירוג החזיר שגיאה.</label>
+        <name>Loan_Diag_ServiceError</name>
+    </customLabels>
+    <customLabels>
+        <label>ועדת האשראי</label>
+        <name>Loan_Approver_CreditCommittee</name>
+    </customLabels>
+    <customLabels>
+        <label>מנהל הסניף</label>
+        <name>Loan_Approver_BranchManager</name>
+    </customLabels>
+    <customLabels>
+        <label>הגורם המאשר</label>
+        <name>Loan_Approver_Generic</name>
+    </customLabels>
+    <customLabels>
+        <label>דקה</label>
+        <name>Loan_Duration_Minute</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} דקות</label>
+        <name>Loan_Duration_Minutes</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} שעות</label>
+        <name>Loan_Duration_Hours</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} ימים</label>
+        <name>Loan_Duration_Days</name>
+    </customLabels>
+    <customTabs>
+        <label>סקירת הבקשות</label>
+        <name>Loan_Pipeline</name>
+    </customTabs>
+</Translations>

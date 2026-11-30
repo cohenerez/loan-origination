@@ -28,6 +28,8 @@ public class EventDecoder {
                 text(record, "New_Status__c"),
                 decimal(record, "Amount__c"),
                 text(record, "Applicant_Email__c"),
+                // Missing from schemas published before the field existed: valueOf returns null
+                text(record, "Applicant_Language__c"),
                 createdDate(record),
                 replayId);
     }

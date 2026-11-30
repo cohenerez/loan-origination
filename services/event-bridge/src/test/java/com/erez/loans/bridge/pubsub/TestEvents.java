@@ -12,7 +12,6 @@ import org.apache.avro.generic.GenericRecord;
 import org.apache.avro.io.BinaryEncoder;
 import org.apache.avro.io.EncoderFactory;
 
-/** Builds Avro payloads shaped like the ones Salesforce sends for LoanStatusChanged__e. */
 final class TestEvents {
 
     static final long CREATED_DATE = 1_793_950_000_000L;
@@ -33,6 +32,11 @@ final class TestEvents {
     }
 
     static byte[] payload(String loanId, String oldStatus, String newStatus, Double amount, String email, String uuid) {
+        return payload(loanId, oldStatus, newStatus, amount, email, null, uuid);
+    }
+
+    static byte[] payload(String loanId, String oldStatus, String newStatus, Double amount, String email,
+                          String language, String uuid) {
         Schema schema = schema();
         GenericRecord record = new GenericData.Record(schema);
         record.put("CreatedDate", CREATED_DATE);
@@ -42,6 +46,7 @@ final class TestEvents {
         record.put("New_Status__c", newStatus);
         record.put("Amount__c", amount);
         record.put("Applicant_Email__c", email);
+        record.put("Applicant_Language__c", language);
         record.put("Event_Uuid__c", uuid);
         try {
             ByteArrayOutputStream out = new ByteArrayOutputStream();

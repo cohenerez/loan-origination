@@ -1,0 +1,1299 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Loan_LoanApplication</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LoanApplication</shortDescription>
+        <value>Loan application</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RequestedAmount</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RequestedAmount</shortDescription>
+        <value>Requested amount</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Term</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Term</shortDescription>
+        <value>Term</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Purpose</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Purpose</shortDescription>
+        <value>Purpose</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringBannerTitle</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringBannerTitle</shortDescription>
+        <value>Credit scoring in progress</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringBannerText</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringBannerText</shortDescription>
+        <value
+    >Contacting the scoring service. This page updates automatically.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_CreditAssessment</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan CreditAssessment</shortDescription>
+        <value>Credit assessment</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ApprovalLevel</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ApprovalLevel</shortDescription>
+        <value>Approval level</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Decision</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Decision</shortDescription>
+        <value>Decision</value>
+    </labels>
+    <labels>
+        <fullName>Loan_LoanProfile</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LoanProfile</shortDescription>
+        <value>Loan profile</value>
+    </labels>
+    <labels>
+        <fullName>Loan_MonthlyIncome</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan MonthlyIncome</shortDescription>
+        <value>Monthly income</value>
+    </labels>
+    <labels>
+        <fullName>Loan_LoanToIncome</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LoanToIncome</shortDescription>
+        <value>Loan-to-income</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Submitted</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Submitted</shortDescription>
+        <value>Submitted</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NotYet</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NotYet</shortDescription>
+        <value>Not yet</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Decided</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Decided</shortDescription>
+        <value>Decided</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Pending</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Pending</shortDescription>
+        <value>Pending</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NextSteps</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NextSteps</shortDescription>
+        <value>Next steps</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ReasonPlaceholder</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ReasonPlaceholder</shortDescription>
+        <value
+    >Explain the decision. The applicant's file keeps this reason.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ReasonRequired</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ReasonRequired</shortDescription>
+        <value>Please enter a reason.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Cancel</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Cancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ConfirmAction</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ConfirmAction</shortDescription>
+        <value>Confirm {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Saving</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Saving</shortDescription>
+        <value>Saving</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringHistory</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringHistory</shortDescription>
+        <value>Scoring history</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NoScoringRuns</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NoScoringRuns</shortDescription>
+        <value
+    >No scoring runs yet. Every call to the scoring service appears here.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_UnknownError</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan UnknownError</shortDescription>
+        <value>Unknown error</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringFailedTitle</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringFailedTitle</shortDescription>
+        <value>Credit scoring failed</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringCompleteTitle</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringCompleteTitle</shortDescription>
+        <value>Credit scoring complete</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringFailedMessage</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringFailedMessage</shortDescription>
+        <value
+    >The scoring service could not be reached. See the scoring history, then try again.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_StatusChangedMessage</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan StatusChangedMessage</shortDescription>
+        <value>{0} is now {1}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ActionFailed</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ActionFailed</shortDescription>
+        <value>{0} failed</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NoApplicant</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NoApplicant</shortDescription>
+        <value>No applicant selected</value>
+    </labels>
+    <labels>
+        <fullName>Loan_TermMonths</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan TermMonths</shortDescription>
+        <value>{0} months</value>
+    </labels>
+    <labels>
+        <fullName>Loan_HealthOnline</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan HealthOnline</shortDescription>
+        <value>Scoring service online · {0} ms</value>
+    </labels>
+    <labels>
+        <fullName>Loan_HealthOffline</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan HealthOffline</shortDescription>
+        <value>Scoring service offline</value>
+    </labels>
+    <labels>
+        <fullName>Loan_HealthChecking</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan HealthChecking</shortDescription>
+        <value>Checking scoring service…</value>
+    </labels>
+    <labels>
+        <fullName>Loan_HealthRecheck</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan HealthRecheck</shortDescription>
+        <value>Click to check the scoring service again</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RiskTierBadge</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RiskTierBadge</shortDescription>
+        <value>Risk tier {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NotScored</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NotScored</shortDescription>
+        <value>Not scored</value>
+    </labels>
+    <labels>
+        <fullName>Loan_AwaitingApproval</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan AwaitingApproval</shortDescription>
+        <value>Awaiting {0} approval</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoringInProgress</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoringInProgress</shortDescription>
+        <value>Scoring in progress</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ReasonFor</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ReasonFor</shortDescription>
+        <value>Reason for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_DecisionWord</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan DecisionWord</shortDescription>
+        <value>decision</value>
+    </labels>
+    <labels>
+        <fullName>Loan_LoanFunded</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LoanFunded</shortDescription>
+        <value>Loan funded</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ApplicationRejected</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ApplicationRejected</shortDescription>
+        <value>Application rejected</value>
+    </labels>
+    <labels>
+        <fullName>Loan_FundedClosed</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan FundedClosed</shortDescription>
+        <value>The funds have been released. This application is closed.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ApplicationClosed</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ApplicationClosed</shortDescription>
+        <value>This application is closed.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ScoreValue</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ScoreValue</shortDescription>
+        <value>Score {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RunsOne</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RunsOne</shortDescription>
+        <value>1 run</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RunsMany</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RunsMany</shortDescription>
+        <value>{0} runs</value>
+    </labels>
+    <labels>
+        <fullName>Loan_PathAriaLabel</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan PathAriaLabel</shortDescription>
+        <value>Application progress</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Draft</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Draft</shortDescription>
+        <value>Draft</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Submitted</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Submitted</shortDescription>
+        <value>Submitted</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Scoring</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Scoring</shortDescription>
+        <value>Scoring</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Approval</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Approval</shortDescription>
+        <value>Approval</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Approved</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Approved</shortDescription>
+        <value>Approved</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Funded</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Funded</shortDescription>
+        <value>Funded</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Path_Rejected</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Path Rejected</shortDescription>
+        <value>Rejected</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NotScoredYet</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NotScoredYet</shortDescription>
+        <value>Not scored yet</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RunScoringHint</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RunScoringHint</shortDescription>
+        <value>Run credit scoring to see the result</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Scored</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Scored</shortDescription>
+        <value>Scored</value>
+    </labels>
+    <labels>
+        <fullName>Loan_TierText</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan TierText</shortDescription>
+        <value>Tier {0} · {1}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Tier_Excellent</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Tier Excellent</shortDescription>
+        <value>Excellent</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Tier_Good</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Tier Good</shortDescription>
+        <value>Good</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Tier_Fair</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Tier Fair</shortDescription>
+        <value>Fair</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Tier_Poor</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Tier Poor</shortDescription>
+        <value>Poor</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Eyebrow</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Eyebrow</shortDescription>
+        <value>Loan origination</value>
+    </labels>
+    <labels>
+        <fullName>Loan_PipelineOverview</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan PipelineOverview</shortDescription>
+        <value>Pipeline overview</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Refresh</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Refresh</shortDescription>
+        <value>Refresh</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NewApplication</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NewApplication</shortDescription>
+        <value>New application</value>
+    </labels>
+    <labels>
+        <fullName>Loan_OpenPipeline</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan OpenPipeline</shortDescription>
+        <value>Open pipeline</value>
+    </labels>
+    <labels>
+        <fullName>Loan_AwaitingApprovalKpi</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan AwaitingApprovalKpi</shortDescription>
+        <value>Awaiting approval</value>
+    </labels>
+    <labels>
+        <fullName>Loan_BranchOrCommittee</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan BranchOrCommittee</shortDescription>
+        <value>Branch manager or committee</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ApprovalRate</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ApprovalRate</shortDescription>
+        <value>Approval rate</value>
+    </labels>
+    <labels>
+        <fullName>Loan_AverageScore</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan AverageScore</shortDescription>
+        <value>Average credit score</value>
+    </labels>
+    <labels>
+        <fullName>Loan_AcrossScored</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan AcrossScored</shortDescription>
+        <value>Across scored applications</value>
+    </labels>
+    <labels>
+        <fullName>Loan_PipelineByStage</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan PipelineByStage</shortDescription>
+        <value>Pipeline by stage</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ClickStageToFilter</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ClickStageToFilter</shortDescription>
+        <value>Click a stage to filter</value>
+    </labels>
+    <labels>
+        <fullName>Loan_ShowAll</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan ShowAll</shortDescription>
+        <value>Show all</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Col_Application</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Col Application</shortDescription>
+        <value>Application</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Col_Applicant</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Col Applicant</shortDescription>
+        <value>Applicant</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Col_Amount</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Col Amount</shortDescription>
+        <value>Amount</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Col_Status</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Col Status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Col_Score</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Col Score</shortDescription>
+        <value>Score</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Col_Updated</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Col Updated</shortDescription>
+        <value>Updated</value>
+    </labels>
+    <labels>
+        <fullName>Loan_OpenOne</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan OpenOne</shortDescription>
+        <value>1 open application</value>
+    </labels>
+    <labels>
+        <fullName>Loan_OpenMany</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan OpenMany</shortDescription>
+        <value>{0} open applications</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NoDecisions</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NoDecisions</shortDescription>
+        <value>No decisions yet</value>
+    </labels>
+    <labels>
+        <fullName>Loan_OfDecided</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan OfDecided</shortDescription>
+        <value>Of {0} decided</value>
+    </labels>
+    <labels>
+        <fullName>Loan_LoadingPipeline</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LoadingPipeline</shortDescription>
+        <value>Loading your pipeline…</value>
+    </labels>
+    <labels>
+        <fullName>Loan_TotalOne</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan TotalOne</shortDescription>
+        <value>1 application in total</value>
+    </labels>
+    <labels>
+        <fullName>Loan_TotalMany</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan TotalMany</shortDescription>
+        <value>{0} applications in total</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NoApplicationsYet</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NoApplicationsYet</shortDescription>
+        <value>No applications yet</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RecentApplications</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RecentApplications</shortDescription>
+        <value>Recent applications</value>
+    </labels>
+    <labels>
+        <fullName>Loan_RecentInStage</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan RecentInStage</shortDescription>
+        <value>Recent applications · {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NoRecentInStage</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NoRecentInStage</shortDescription>
+        <value>No recent applications in this stage.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_NoApplicationsCreate</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan NoApplicationsCreate</shortDescription>
+        <value
+    >No applications yet. Create the first one with New application.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_LanguageSwitch</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LanguageSwitch</shortDescription>
+        <value>Language</value>
+    </labels>
+    <labels>
+        <fullName>Loan_LanguageSwitchFailed</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan LanguageSwitchFailed</shortDescription>
+        <value>The language could not be changed</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_LanguageNotSupported</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error LanguageNotSupported</shortDescription>
+        <value>This language is not supported: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_Submit</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action Submit</shortDescription>
+        <value>Submit application</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_Return</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action Return</shortDescription>
+        <value>Return for changes</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_RunScoring</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action RunScoring</shortDescription>
+        <value>Run credit scoring</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_Approve</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action Approve</shortDescription>
+        <value>Approve</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_Reject</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action Reject</shortDescription>
+        <value>Reject</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_Fund</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action Fund</shortDescription>
+        <value>Mark as funded</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Action_BackToDraft</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Action BackToDraft</shortDescription>
+        <value>Back to draft</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_NotFound</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error NotFound</shortDescription>
+        <value>Loan application not found or not accessible.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_ActionNotAvailable</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error ActionNotAvailable</shortDescription>
+        <value>This action isn't available while the application is {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_InitialStatus</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error InitialStatus</shortDescription>
+        <value>A new application must start as Draft or Submitted.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_InvalidTransition</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error InvalidTransition</shortDescription>
+        <value>Cannot change status from {0} to {1}. Allowed: {2}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_FinalStatus</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error FinalStatus</shortDescription>
+        <value>none (final status)</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_ReasonRequired</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error ReasonRequired</shortDescription>
+        <value
+    >A decision reason is required when rejecting an application.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_DetailsLocked</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error DetailsLocked</shortDescription>
+        <value
+    >Loan details can't be changed while the application is {0}. Return it to Submitted first.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Error_CreditResultsLocked</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Error CreditResultsLocked</shortDescription>
+        <value
+    >Credit results are set by the credit scoring service and can't be edited.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NotFound</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NotFound</shortDescription>
+        <value>No loan application matches "{0}".</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_DraftReady</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag DraftReady</shortDescription>
+        <value
+    >The application is a draft and has not been submitted yet.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_DraftMissing</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag DraftMissing</shortDescription>
+        <value
+    >The application is a draft and is missing details it needs before it can be submitted.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextSubmit</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextSubmit</shortDescription>
+        <value>The loan officer should click Submit application.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextCompleteAndSubmit</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextCompleteAndSubmit</shortDescription>
+        <value
+    >The loan officer should complete the missing details, then click Submit application.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ScoringFailed</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ScoringFailed</shortDescription>
+        <value
+    >Credit scoring failed {0} ago, so the application went back to Submitted.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_LastAttempt</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag LastAttempt</shortDescription>
+        <value>Last scoring attempt: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextFixAndRetry</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextFixAndRetry</shortDescription>
+        <value
+    >Fix the cause above, then the loan officer should click Run credit scoring to retry.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_WaitingForScoring</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag WaitingForScoring</shortDescription>
+        <value
+    >The application was submitted {0} ago and is waiting for credit scoring to be started.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextRunScoring</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextRunScoring</shortDescription>
+        <value>The loan officer should click Run credit scoring.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ScoringRunning</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ScoringRunning</shortDescription>
+        <value
+    >Credit scoring is running right now; it usually finishes within seconds.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextCheckAgain</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextCheckAgain</shortDescription>
+        <value>No action needed. Check again in a minute.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ScoringNoResult</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ScoringNoResult</shortDescription>
+        <value>Credit scoring started {0} ago and no result came back.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_JobDidNotFinish</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag JobDidNotFinish</shortDescription>
+        <value>The background scoring job did not finish.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ServiceDown</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ServiceDown</shortDescription>
+        <value>The scoring service is not responding right now.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ServiceDownWithError</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ServiceDownWithError</shortDescription>
+        <value>The scoring service is not responding right now: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextAdminCheckJob</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextAdminCheckJob</shortDescription>
+        <value
+    >An administrator should check CreditScoringJob in Setup &gt; Apex Jobs and the scoring service, then move the application back to Submitted to retry.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_WaitingForApprover</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag WaitingForApprover</shortDescription>
+        <value
+    >The application passed credit scoring (score {0}) and has been waiting for the {1} for {2}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NeedsDecision</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NeedsDecision</shortDescription>
+        <value>Needs a decision from the {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_UnverifiedDocs</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag UnverifiedDocs</shortDescription>
+        <value>{0} of {1} documents are not verified yet.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextApprover</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextApprover</shortDescription>
+        <value>The {0} should approve or reject the application.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_WaitingForFunding</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag WaitingForFunding</shortDescription>
+        <value
+    >The application was approved and has been waiting to be funded for {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextFund</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextFund</shortDescription>
+        <value
+    >Operations should release the funds and mark the loan as funded.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_Funded</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag Funded</shortDescription>
+        <value>The loan is funded and the application is closed.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NoAction</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NoAction</shortDescription>
+        <value>No action needed.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_Rejected</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag Rejected</shortDescription>
+        <value>The application was rejected.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_RejectedWithReason</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag RejectedWithReason</shortDescription>
+        <value>The application was rejected: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextNewApplication</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextNewApplication</shortDescription>
+        <value
+    >No action needed. A new application is required to apply again.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_UnknownStatus</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag UnknownStatus</shortDescription>
+        <value>The application has an unknown status: {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NextAdminCheckRecord</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NextAdminCheckRecord</shortDescription>
+        <value>An administrator should check the record.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_MissingAmount</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag MissingAmount</shortDescription>
+        <value>The requested amount is missing.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_MissingIncome</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag MissingIncome</shortDescription>
+        <value>Monthly income is missing, so credit scoring cannot run.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NoApplicant</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NoApplicant</shortDescription>
+        <value>No applicant is linked to the application.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_NoApplicantEmail</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag NoApplicantEmail</shortDescription>
+        <value
+    >The applicant has no email address, so they will not receive status updates.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ApiKeyRejected</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ApiKeyRejected</shortDescription>
+        <value
+    >The scoring service rejected the API key: the ApiKey value of the Credit_Scoring external credential does not match the service.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_TimeoutNowUp</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag TimeoutNowUp</shortDescription>
+        <value
+    >The scoring service did not answer in time; it is responding now, so a retry should work.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_TemporaryFailure</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag TemporaryFailure</shortDescription>
+        <value
+    >The scoring service is responding now, so the failure was probably temporary and a retry should work.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Diag_ServiceError</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Diag ServiceError</shortDescription>
+        <value>The scoring service returned an error.</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Approver_CreditCommittee</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Approver CreditCommittee</shortDescription>
+        <value>Credit Committee</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Approver_BranchManager</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Approver BranchManager</shortDescription>
+        <value>Branch Manager</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Approver_Generic</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Approver Generic</shortDescription>
+        <value>approver</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Duration_Minute</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Duration Minute</shortDescription>
+        <value>a minute</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Duration_Minutes</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Duration Minutes</shortDescription>
+        <value>{0} minutes</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Duration_Hours</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Duration Hours</shortDescription>
+        <value>{0} hours</value>
+    </labels>
+    <labels>
+        <fullName>Loan_Duration_Days</fullName>
+        <categories>Loan Origination</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loan Duration Days</shortDescription>
+        <value>{0} days</value>
+    </labels>
+</CustomLabels>

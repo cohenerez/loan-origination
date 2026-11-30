@@ -7,15 +7,16 @@
 
       <div class="hero-top">
         <div>
-          <p class="eyebrow">Loan origination</p>
-          <h1 class="hero-title">Pipeline overview</h1>
+          <p class="eyebrow">{labels.eyebrow}</p>
+          <h1 class="hero-title">{labels.pipelineOverview}</h1>
           <p class="hero-sub" data-id="subtitle">{subtitle}</p>
         </div>
         <div class="hero-buttons">
+          <c-loan-language-toggle></c-loan-language-toggle>
           <button
             class="icon-button"
             type="button"
-            title="Refresh"
+            title={labels.refresh}
             onclick={handleRefresh}
           >
             <lightning-icon
@@ -34,14 +35,14 @@
               icon-name="utility:add"
               size="x-small"
             ></lightning-icon>
-            <span>New application</span>
+            <span>{labels.newApplication}</span>
           </button>
         </div>
       </div>
 
       <div class="kpis">
         <div class="kpi">
-          <span class="kpi-label">Open pipeline</span>
+          <span class="kpi-label">{labels.openPipeline}</span>
           <span class="kpi-value" data-id="open-amount">
             <lightning-formatted-number
               value={openAmount}
@@ -52,25 +53,25 @@
           <span class="kpi-hint">{openCountText}</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Awaiting approval</span>
+          <span class="kpi-label">{labels.awaitingApprovalKpi}</span>
           <span class="kpi-value" data-id="pending"
             >{pendingApprovalCount}</span
           >
-          <span class="kpi-hint">Branch manager or committee</span>
+          <span class="kpi-hint">{labels.branchOrCommittee}</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Approval rate</span>
+          <span class="kpi-label">{labels.approvalRate}</span>
           <span class="kpi-value" data-id="approval-rate"
             >{approvalRateText}</span
           >
           <span class="kpi-hint">{decidedText}</span>
         </div>
         <div class="kpi">
-          <span class="kpi-label">Average credit score</span>
+          <span class="kpi-label">{labels.averageScore}</span>
           <span class="kpi-value" data-id="average-score"
             >{averageScoreText}</span
           >
-          <span class="kpi-hint">Across scored applications</span>
+          <span class="kpi-hint">{labels.acrossScored}</span>
         </div>
       </div>
     </section>
@@ -89,8 +90,8 @@
     <!-- Pipeline by stage -->
     <section class="card">
       <header class="card-header">
-        <h2>Pipeline by stage</h2>
-        <span class="hint">Click a stage to filter</span>
+        <h2>{labels.pipelineByStage}</h2>
+        <span class="hint">{labels.clickStageToFilter}</span>
       </header>
 
       <div class="lp-stage-bar" aria-hidden="true">
@@ -130,7 +131,7 @@
         <h2>{tableTitle}</h2>
         <template lwc:if={selectedStatus}>
           <button class="clear-filter" type="button" onclick={clearFilter}>
-            <span>Show all</span>
+            <span>{labels.showAll}</span>
             <lightning-icon
               icon-name="utility:close"
               size="xx-small"
@@ -142,12 +143,12 @@
       <template lwc:if={hasRows}>
         <div class="table" role="table">
           <div class="row head" role="row">
-            <span role="columnheader">Application</span>
-            <span role="columnheader">Applicant</span>
-            <span role="columnheader" class="num">Amount</span>
-            <span role="columnheader">Status</span>
-            <span role="columnheader">Score</span>
-            <span role="columnheader">Updated</span>
+            <span role="columnheader">{labels.colApplication}</span>
+            <span role="columnheader">{labels.colApplicant}</span>
+            <span role="columnheader" class="num">{labels.colAmount}</span>
+            <span role="columnheader">{labels.colStatus}</span>
+            <span role="columnheader">{labels.colScore}</span>
+            <span role="columnheader">{labels.colUpdated}</span>
           </div>
           <template for:each={rows} for:item="row">
             <a

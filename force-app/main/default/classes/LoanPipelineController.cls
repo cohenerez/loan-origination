@@ -83,7 +83,7 @@ public with sharing class LoanPipelineController {
     for (String status : STAGE_ORDER) {
       Stage stage = new Stage();
       stage.status = status;
-      stage.label = status.replace('_', ' ');
+      stage.label = LoanLabels.status(status);
       byStatus.put(status, stage);
       pipeline.stages.add(stage);
     }
@@ -164,10 +164,10 @@ public with sharing class LoanPipelineController {
       row.applicantName = loan.Applicant__r?.Name;
       row.amount = loan.Amount__c;
       row.status = loan.Status__c;
-      row.statusLabel = loan.Status__c?.replace('_', ' ');
+      row.statusLabel = LoanLabels.status(loan.Status__c);
       row.creditScore = loan.Credit_Score__c;
       row.riskTier = loan.Risk_Tier__c;
-      row.approvalLevelLabel = loan.Approval_Level__c?.replace('_', ' ');
+      row.approvalLevelLabel = LoanLabels.approvalLevel(loan.Approval_Level__c);
       row.lastModified = loan.LastModifiedDate;
       pipeline.recent.add(row);
     }

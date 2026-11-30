@@ -64,10 +64,10 @@ public with sharing class LoanDiagnosticsAction {
       Loan_Application__c loan = find(request.loanReference);
       if (loan == null) {
         Result notFound = new Result();
-        notFound.summary =
-          'No loan application matches "' +
-          request.loanReference +
-          '".';
+        notFound.summary = LoanLabels.format(
+          System.Label.Loan_Diag_NotFound,
+          request.loanReference
+        );
         results.add(notFound);
         continue;
       }
@@ -159,115 +159,109 @@ public with sharing class LoanDiagnosticsAction {
       when 'Draft' {
         blockers.addAll(missingDetails(loan));
         result.summary = blockers.isEmpty()
-          ? 'The application is a draft and has not been submitted yet.'
-          : 'The application is a draft and is missing details it needs before it can be submitted.';
+          ? System.Label.Loan_Diag_DraftReady
+          : System.Label.Loan_Diag_DraftMissing;
         result.nextStep = blockers.isEmpty()
-          ? 'The loan officer should click Submit application.'
-          : 'The loan officer should complete the missing details, then click Submit application.';
+          ? System.Label.Loan_Diag_NextSubmit
+          : System.Label.Loan_Diag_NextCompleteAndSubmit;
       }
       when 'Submitted' {
         blockers.addAll(missingDetails(loan));
         if (lastCheckFailed(loan)) {
           Credit_Check__c check = loan.Credit_Checks__r[0];
           result.stuck = true;
-          result.summary =
-            'Credit scoring failed ' +
-            describeDuration(minutesBetween(check.CreatedDate, now)) +
-            ' ago, so the application went back to Submitted.';
+          result.summary = LoanLabels.format(
+            System.Label.Loan_Diag_ScoringFailed,
+            describeDuration(minutesBetween(check.CreatedDate, now))
+          );
           blockers.add(
-            'Last scoring attempt: ' +
-              check.Status__c +
+            LoanLabels.format(
+              System.Label.Loan_Diag_LastAttempt,
+              LoanLabels.checkStatus(check.Status__c) +
               (String.isBlank(check.Error_Message__c)
                 ? ''
                 : ' (' + check.Error_Message__c + ')')
+            )
           );
           blockers.add(explainFailure(check, health));
-          result.nextStep = 'Fix the cause above, then the loan officer should click Run credit scoring to retry.';
+          result.nextStep = System.Label.Loan_Diag_NextFixAndRetry;
         } else {
           result.stuck = minutesSince >= SUBMITTED_HOURS * 60;
-          result.summary =
-            'The application was submitted ' +
-            waited +
-            ' ago and is waiting for credit scoring to be started.';
-          result.nextStep = 'The loan officer should click Run credit scoring.';
+          result.summary = LoanLabels.format(
+            System.Label.Loan_Diag_WaitingForScoring,
+            waited
+          );
+          result.nextStep = System.Label.Loan_Diag_NextRunScoring;
         }
       }
       when 'Scoring' {
         if (minutesSince < SCORING_MINUTES) {
-          result.summary = 'Credit scoring is running right now; it usually finishes within seconds.';
-          result.nextStep = 'No action needed. Check again in a minute.';
+          result.summary = System.Label.Loan_Diag_ScoringRunning;
+          result.nextStep = System.Label.Loan_Diag_NextCheckAgain;
         } else {
           result.stuck = true;
-          result.summary =
-            'Credit scoring started ' +
-            waited +
-            ' ago and no result came back.';
-          blockers.add('The background scoring job did not finish.');
+          result.summary = LoanLabels.format(
+            System.Label.Loan_Diag_ScoringNoResult,
+            waited
+          );
+          blockers.add(System.Label.Loan_Diag_JobDidNotFinish);
           if (health != null && health.up != true) {
-            blockers.add(
-              'The scoring service is not responding right now' +
-              (String.isBlank(health.errorMessage)
-                ? '.'
-                : ': ' + health.errorMessage)
-            );
+            blockers.add(serviceDown(health));
           }
-          result.nextStep =
-            'An administrator should check CreditScoringJob in Setup > Apex Jobs' +
-            ' and the scoring service, then move the application back to Submitted to retry.';
+          result.nextStep = System.Label.Loan_Diag_NextAdminCheckJob;
         }
       }
       when 'Pending_Approval' {
         String approver = approverLabel(loan.Approval_Level__c);
         result.stuck = minutesSince >= APPROVAL_HOURS * 60;
-        result.summary =
-          'The application passed credit scoring (score ' +
-          loan.Credit_Score__c +
-          ') and has been waiting for the ' +
-          approver +
-          ' for ' +
-          waited +
-          '.';
-        blockers.add('Needs a decision from the ' + approver + '.');
+        result.summary = LoanLabels.format(
+          System.Label.Loan_Diag_WaitingForApprover,
+          new List<Object>{ loan.Credit_Score__c, approver, waited }
+        );
+        blockers.add(
+          LoanLabels.format(System.Label.Loan_Diag_NeedsDecision, approver)
+        );
         Integer unverified = unverifiedDocuments(loan);
         if (unverified > 0) {
           blockers.add(
-            unverified +
-              ' of ' +
-              loan.Total_Documents__c.intValue() +
-              ' documents are not verified yet.'
+            LoanLabels.format(
+              System.Label.Loan_Diag_UnverifiedDocs,
+              new List<Object>{ unverified, loan.Total_Documents__c.intValue() }
+            )
           );
         }
-        result.nextStep =
-          'The ' +
-          approver +
-          ' should approve or reject the application.';
+        result.nextStep = LoanLabels.format(
+          System.Label.Loan_Diag_NextApprover,
+          approver
+        );
       }
       when 'Approved' {
         result.stuck = minutesSince >= FUNDING_HOURS * 60;
-        result.summary =
-          'The application was approved and has been waiting to be funded for ' +
-          waited +
-          '.';
-        result.nextStep = 'Operations should release the funds and mark the loan as funded.';
+        result.summary = LoanLabels.format(
+          System.Label.Loan_Diag_WaitingForFunding,
+          waited
+        );
+        result.nextStep = System.Label.Loan_Diag_NextFund;
       }
       when 'Funded' {
-        result.summary = 'The loan is funded and the application is closed.';
-        result.nextStep = 'No action needed.';
+        result.summary = System.Label.Loan_Diag_Funded;
+        result.nextStep = System.Label.Loan_Diag_NoAction;
       }
       when 'Rejected' {
-        result.summary =
-          'The application was rejected' +
-          (String.isBlank(loan.Decision_Reason__c)
-            ? '.'
-            : ': ' + loan.Decision_Reason__c);
-        result.nextStep = 'No action needed. A new application is required to apply again.';
+        result.summary = String.isBlank(loan.Decision_Reason__c)
+          ? System.Label.Loan_Diag_Rejected
+          : LoanLabels.format(
+              System.Label.Loan_Diag_RejectedWithReason,
+              loan.Decision_Reason__c
+            );
+        result.nextStep = System.Label.Loan_Diag_NextNewApplication;
       }
       when else {
-        result.summary =
-          'The application has an unknown status: ' +
-          loan.Status__c +
-          '.';
-        result.nextStep = 'An administrator should check the record.';
+        result.summary = LoanLabels.format(
+          System.Label.Loan_Diag_UnknownStatus,
+          loan.Status__c
+        );
+        result.nextStep = System.Label.Loan_Diag_NextAdminCheckRecord;
       }
     }
 
@@ -278,19 +272,17 @@ public with sharing class LoanDiagnosticsAction {
   private static List<String> missingDetails(Loan_Application__c loan) {
     List<String> missing = new List<String>();
     if (loan.Amount__c == null) {
-      missing.add('The requested amount is missing.');
+      missing.add(System.Label.Loan_Diag_MissingAmount);
     }
     if (loan.Monthly_Income__c == null) {
-      missing.add('Monthly income is missing, so credit scoring cannot run.');
+      missing.add(System.Label.Loan_Diag_MissingIncome);
     }
     if (loan.Applicant__c == null) {
-      missing.add('No applicant is linked to the application.');
+      missing.add(System.Label.Loan_Diag_NoApplicant);
     } else if (
       loan.Applicant__r == null || String.isBlank(loan.Applicant__r.Email)
     ) {
-      missing.add(
-        'The applicant has no email address, so they will not receive status updates.'
-      );
+      missing.add(System.Label.Loan_Diag_NoApplicantEmail);
     }
     return missing;
   }
@@ -309,32 +301,37 @@ public with sharing class LoanDiagnosticsAction {
   ) {
     String error = check.Error_Message__c == null ? '' : check.Error_Message__c;
     if (error.contains('401') || error.contains('403')) {
-      return 'The scoring service rejected the API key: the ApiKey value of the Credit_Scoring external' +
-        ' credential does not match the service.';
+      return System.Label.Loan_Diag_ApiKeyRejected;
     }
     if (health != null && health.up != true) {
-      return 'The scoring service is not responding right now' +
-        (String.isBlank(health.errorMessage)
-          ? '.'
-          : ': ' + health.errorMessage);
+      return serviceDown(health);
     }
     if (check.Status__c == 'Timeout') {
-      return 'The scoring service did not answer in time; it is responding now, so a retry should work.';
+      return System.Label.Loan_Diag_TimeoutNowUp;
     }
     if (health != null && health.up == true) {
-      return 'The scoring service is responding now, so the failure was probably temporary and a retry should work.';
+      return System.Label.Loan_Diag_TemporaryFailure;
     }
-    return 'The scoring service returned an error.';
+    return System.Label.Loan_Diag_ServiceError;
+  }
+
+  private static String serviceDown(CreditScoringHealthCheck.Status health) {
+    return String.isBlank(health.errorMessage)
+      ? System.Label.Loan_Diag_ServiceDown
+      : LoanLabels.format(
+          System.Label.Loan_Diag_ServiceDownWithError,
+          health.errorMessage
+        );
   }
 
   private static String approverLabel(String approvalLevel) {
     if (approvalLevel == 'Credit_Committee') {
-      return 'Credit Committee';
+      return System.Label.Loan_Approver_CreditCommittee;
     }
     if (approvalLevel == 'Branch_Manager') {
-      return 'Branch Manager';
+      return System.Label.Loan_Approver_BranchManager;
     }
-    return 'approver';
+    return System.Label.Loan_Approver_Generic;
   }
 
   private static Integer unverifiedDocuments(Loan_Application__c loan) {
@@ -357,15 +354,15 @@ public with sharing class LoanDiagnosticsAction {
   @TestVisible
   static String describeDuration(Integer minutes) {
     if (minutes < 2) {
-      return 'a minute';
+      return System.Label.Loan_Duration_Minute;
     }
     if (minutes < 120) {
-      return minutes + ' minutes';
+      return LoanLabels.format(System.Label.Loan_Duration_Minutes, minutes);
     }
     Integer hours = minutes / 60;
     if (hours < 48) {
-      return hours + ' hours';
+      return LoanLabels.format(System.Label.Loan_Duration_Hours, hours);
     }
-    return (hours / 24) + ' days';
+    return LoanLabels.format(System.Label.Loan_Duration_Days, hours / 24);
   }
 }
