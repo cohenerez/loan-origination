@@ -132,6 +132,10 @@ services:
       MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
       MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
       MAIL_FROM: ${MAIL_FROM:-loans@erez-bank.example}
+      # SMS: SMS_PROVIDER=pulseem turns it on; none (default) is email only
+      SMS_PROVIDER: ${SMS_PROVIDER:-none}
+      PULSEEM_API_KEY: ${PULSEEM_API_KEY:-}
+      PULSEEM_FROM_NUMBER: ${PULSEEM_FROM_NUMBER:-}
     ports:
       - "127.0.0.1:8082:8082"
     depends_on:

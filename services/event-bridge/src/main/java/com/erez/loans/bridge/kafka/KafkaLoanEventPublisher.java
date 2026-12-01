@@ -7,11 +7,7 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
-/**
- * Publishes loan events to Kafka, keyed by loan ID so all changes to one loan stay in order on one
- * partition. Waits for the broker's acknowledgement before returning, so the replay ID is only
- * saved for events Kafka has actually stored.
- */
+
 @Component
 public class KafkaLoanEventPublisher implements EventSink {
 

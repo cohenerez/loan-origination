@@ -8,14 +8,7 @@ import javax.sql.DataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Leader lock built on a PostgreSQL session-level advisory lock.
- *
- * <p>The lock belongs to one database session, so this class keeps a dedicated connection open for as
- * long as it is leader. If the instance crashes or loses its connection, PostgreSQL ends the session
- * and releases the lock, and a standby instance can take it. No extra infrastructure (ZooKeeper,
- * Kubernetes leases) is needed: the database the bridge already uses is the coordinator.
- */
+
 public class PostgresAdvisoryLock implements LeaderLock {
 
     private static final Logger log = LoggerFactory.getLogger(PostgresAdvisoryLock.class);
@@ -68,7 +61,7 @@ public class PostgresAdvisoryLock implements LeaderLock {
         } catch (SQLException e) {
             log.warn("Leader lock connection check failed: {}", e.getMessage());
         }
-        // Session gone, so PostgreSQL has released the lock
+
         closeQuietly(connection);
         connection = null;
         return false;
@@ -97,7 +90,7 @@ public class PostgresAdvisoryLock implements LeaderLock {
         try {
             c.close();
         } catch (SQLException ignored) {
-            // nothing more to do
+
         }
     }
 }

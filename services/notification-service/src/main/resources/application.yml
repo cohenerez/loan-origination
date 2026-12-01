@@ -51,6 +51,18 @@ notifications:
   bank-name: Erez Bank
   bank-name-hebrew: בנק ארז
 
+# Which SmsSender sends texts: none (default, email only) or pulseem. A new provider is a new SmsSender
+# class registered for its own value; the notification logic does not change.
+sms:
+  provider: ${SMS_PROVIDER:none}
+
+# Pulseem settings, used when sms.provider=pulseem
+pulseem:
+  base-url: ${PULSEEM_BASE_URL:https://ui-api.pulseem.com}
+  api-key: ${PULSEEM_API_KEY:}
+  from-number: ${PULSEEM_FROM_NUMBER:}
+  timeout: 10s
+
 management:
   endpoints:
     web:

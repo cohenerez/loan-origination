@@ -22,8 +22,14 @@ public class Notification {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "event_uuid", nullable = false, unique = true, length = 64)
+    @Column(name = "event_uuid", nullable = false, length = 64)
     private String eventUuid;
+
+    /** One row per event and channel: the same event can be emailed and texted. */
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 5)
+    private Channel channel;
 
     @Column(name = "loan_id", nullable = false, length = 18)
     private String loanId;
@@ -58,11 +64,12 @@ public class Notification {
     private Instant sentAt;
 
     protected Notification() {
-        // for JPA
+
     }
 
-    public Notification(String eventUuid, String loanId, String newStatus, Instant createdAt) {
+    public Notification(String eventUuid, Channel channel, String loanId, String newStatus, Instant createdAt) {
         this.eventUuid = eventUuid;
+        this.channel = channel;
         this.loanId = loanId;
         this.newStatus = newStatus;
         this.createdAt = createdAt;
@@ -98,6 +105,7 @@ public class Notification {
 
     public UUID getId() { return id; }
     public String getEventUuid() { return eventUuid; }
+    public Channel getChannel() { return channel; }
     public String getLoanId() { return loanId; }
     public String getNewStatus() { return newStatus; }
     public String getRecipient() { return recipient; }

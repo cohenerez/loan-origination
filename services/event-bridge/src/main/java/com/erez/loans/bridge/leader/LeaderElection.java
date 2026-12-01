@@ -11,16 +11,7 @@ import org.springframework.boot.actuate.health.Health;
 import org.springframework.boot.actuate.health.HealthIndicator;
 import org.springframework.context.SmartLifecycle;
 
-/**
- * Active/standby coordination. Every instance checks the lock every {@code checkInterval}:
- * a standby tries to take it, the leader checks it still holds it. Taking the lock starts the
- * subscription; losing it stops the subscription immediately.
- *
- * <p>Failover time is roughly the check interval plus the time PostgreSQL needs to notice the old
- * session is gone. During that window both instances may briefly forward the same events; that is
- * safe because consumers drop duplicates by event UUID and the checkpoint only moves forward from
- * Salesforce's replay order.
- */
+
 public class LeaderElection implements SmartLifecycle, HealthIndicator {
 
     /** What happens when this instance gains or loses leadership. */

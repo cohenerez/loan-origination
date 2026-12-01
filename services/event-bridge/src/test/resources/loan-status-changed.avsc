@@ -11,6 +11,8 @@
     { "name": "Amount__c", "type": ["null", "double"], "default": null },
     { "name": "Applicant_Email__c", "type": ["null", "string"], "default": null },
     { "name": "Applicant_Language__c", "type": ["null", "string"], "default": null },
+    { "name": "Applicant_Phone__c", "type": ["null", "string"], "default": null },
+    { "name": "Notification_Channel__c", "type": ["null", "string"], "default": null },
     { "name": "Event_Uuid__c", "type": ["null", "string"], "default": null }
   ]
 }

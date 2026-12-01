@@ -4,7 +4,10 @@ import com.erez.loans.notifications.config.NotificationProperties;
 import com.erez.loans.notifications.messaging.LoanStatusEvent;
 import java.time.Clock;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.mail.MailException;
@@ -23,17 +26,21 @@ public class NotificationService {
     private final NotificationRepository repository;
     private final NotificationTemplates templates;
     private final JavaMailSender mailSender;
+    private final SmsSender smsSender;
     private final NotificationProperties properties;
     private final Clock clock;
 
     public NotificationService(NotificationRepository repository, NotificationTemplates templates,
-                               JavaMailSender mailSender, NotificationProperties properties, Clock clock) {
+                               JavaMailSender mailSender, SmsSender smsSender,
+                               NotificationProperties properties, Clock clock) {
         this.repository = repository;
         this.templates = templates;
         this.mailSender = mailSender;
+        this.smsSender = smsSender;
         this.properties = properties;
         this.clock = clock;
     }
+
 
     public NotificationStatus handle(LoanStatusEvent event) {
         if (!StringUtils.hasText(event.eventUuid()) || !StringUtils.hasText(event.loanId())) {
@@ -41,26 +48,38 @@ public class NotificationService {
             return NotificationStatus.SKIPPED;
         }
 
-        Notification notification = repository.findByEventUuid(event.eventUuid()).orElse(null);
-        if (notification != null && notification.isDone()) {
-            log.info("Event {} already handled ({}); skipping duplicate", event.eventUuid(), notification.getStatus());
-            return notification.getStatus();
+        Set<Channel> channels = Channel.fromPreference(event.notificationChannel());
+        List<NotificationStatus> results = new ArrayList<>();
+        NotificationDeliveryException firstFailure = null;
+        for (Channel channel : channels) {
+            try {
+                results.add(channel == Channel.EMAIL ? email(event) : sms(event));
+            } catch (NotificationDeliveryException e) {
+                if (firstFailure == null) {
+                    firstFailure = e;
+                }
+            }
         }
-        if (notification == null) {
-            notification = new Notification(event.eventUuid(), event.loanId(),
-                    event.newStatus() == null ? "unknown" : event.newStatus(), Instant.now(clock));
+        if (firstFailure != null) {
+            throw firstFailure;
+        }
+        return results.contains(NotificationStatus.SENT) ? NotificationStatus.SENT : NotificationStatus.SKIPPED;
+    }
+
+    private NotificationStatus email(LoanStatusEvent event) {
+        Notification notification = existingOrNew(event, Channel.EMAIL);
+        if (notification.isDone()) {
+            log.info("Email for event {} already handled ({}); skipping duplicate",
+                    event.eventUuid(), notification.getStatus());
+            return notification.getStatus();
         }
 
         Optional<EmailMessage> message = templates.forEvent(event);
         if (message.isEmpty()) {
-            notification.skipped("No customer email for status " + event.newStatus());
-            repository.save(notification);
-            return NotificationStatus.SKIPPED;
+            return skip(notification, "No customer email for status " + event.newStatus());
         }
         if (!StringUtils.hasText(event.applicantEmail())) {
-            notification.skipped("Application has no applicant email");
-            repository.save(notification);
-            return NotificationStatus.SKIPPED;
+            return skip(notification, "Application has no applicant email");
         }
 
         EmailMessage email = message.get();
@@ -78,10 +97,54 @@ public class NotificationService {
         }
     }
 
-    /**
-     * Plain text plus an HTML alternative with the language's direction, so Hebrew reads right to left in
-     * every mail client. UTF-8 throughout, including the subject.
-     */
+    private NotificationStatus sms(LoanStatusEvent event) {
+        Notification notification = existingOrNew(event, Channel.SMS);
+        if (notification.isDone()) {
+            log.info("SMS for event {} already handled ({}); skipping duplicate",
+                    event.eventUuid(), notification.getStatus());
+            return notification.getStatus();
+        }
+
+        Optional<SmsMessage> message = templates.smsForEvent(event);
+        if (message.isEmpty()) {
+            return skip(notification, "No customer SMS for status " + event.newStatus());
+        }
+        String phone = PhoneNumbers.normalize(event.applicantPhone());
+        if (phone == null) {
+            return skip(notification, "Applicant has no mobile number");
+        }
+        if (!smsSender.isConfigured()) {
+            return skip(notification, "SMS is not configured (no Pulseem API key or sender)");
+        }
+
+        SmsMessage sms = message.get();
+        try {
+            smsSender.send(phone, sms.text(), event.eventUuid());
+
+            notification.sent(phone, null, sms.text(), Instant.now(clock));
+            repository.save(notification);
+            log.info("Texted {} about loan {} ({})", phone, event.loanId(), event.newStatus());
+            return NotificationStatus.SENT;
+        } catch (SmsDeliveryException e) {
+            notification.failed(phone, null, e.getMessage());
+            repository.save(notification);
+            throw new NotificationDeliveryException("Could not text " + phone, e);
+        }
+    }
+
+    private Notification existingOrNew(LoanStatusEvent event, Channel channel) {
+        return repository.findByEventUuidAndChannel(event.eventUuid(), channel)
+                .orElseGet(() -> new Notification(event.eventUuid(), channel, event.loanId(),
+                        event.newStatus() == null ? "unknown" : event.newStatus(), Instant.now(clock)));
+    }
+
+    private NotificationStatus skip(Notification notification, String reason) {
+        notification.skipped(reason);
+        repository.save(notification);
+        return NotificationStatus.SKIPPED;
+    }
+
+
     MimeMessagePreparator mimeMessage(String to, EmailMessage email) {
         return mimeMessage -> {
             MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, "UTF-8");

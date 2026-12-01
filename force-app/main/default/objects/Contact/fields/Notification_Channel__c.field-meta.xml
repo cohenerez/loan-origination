@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notification_Channel__c</fullName>
+    <description
+  >How the applicant is told about loan status changes. SMS goes to Mobile; sent to the notification service with every loan status event.</description>
+    <inlineHelpText
+  >Loan status updates are sent this way. SMS needs a Mobile number.</inlineHelpText>
+    <label>Notification Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Email</fullName>
+                <default>true</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>SMS</fullName>
+                <default>false</default>
+                <label>SMS</label>
+            </value>
+            <value>
+                <fullName>Both</fullName>
+                <default>false</default>
+                <label>Email and SMS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

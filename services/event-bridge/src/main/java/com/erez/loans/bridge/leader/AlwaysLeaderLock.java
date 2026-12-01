@@ -1,6 +1,6 @@
 package com.erez.loans.bridge.leader;
 
-/** For a single instance without coordination (bridge.leader-election-enabled=false). */
+
 public class AlwaysLeaderLock implements LeaderLock {
 
     @Override
@@ -15,6 +15,6 @@ public class AlwaysLeaderLock implements LeaderLock {
 
     @Override
     public void release() {
-        // nothing to release
+
     }
 }

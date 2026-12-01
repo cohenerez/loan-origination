@@ -31,7 +31,12 @@ public inherited sharing class LoanEventPublisher {
       ? new Map<Id, Contact>()
       : new Map<Id, Contact>(
           [
-            SELECT Id, Email, Preferred_Language__c
+            SELECT
+              Id,
+              Email,
+              Preferred_Language__c,
+              MobilePhone,
+              Notification_Channel__c
             FROM Contact
             WHERE Id IN :contactIds
             WITH SYSTEM_MODE
@@ -50,6 +55,9 @@ public inherited sharing class LoanEventPublisher {
           Applicant_Email__c = applicant?.Email,
           // en or he; the notification service sends English when it is empty
           Applicant_Language__c = applicant?.Preferred_Language__c,
+          // Email, SMS or Both; the notification service emails when it is empty
+          Applicant_Phone__c = applicant?.MobilePhone,
+          Notification_Channel__c = applicant?.Notification_Channel__c,
           Event_Uuid__c = UUID.randomUUID().toString()
         )
       );

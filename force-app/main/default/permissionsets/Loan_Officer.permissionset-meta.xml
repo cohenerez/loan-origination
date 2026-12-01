@@ -17,6 +17,9 @@
     >Credit_Scoring-Credit_Scoring_Principal</externalCredentialPrincipal></externalCredentialPrincipalAccesses>
 <description>Full access to the loan origination app.</description>
 <fieldPermissions><editable>true</editable><field
+    >Contact.Notification_Channel__c</field><readable
+    >true</readable></fieldPermissions>
+<fieldPermissions><editable>true</editable><field
     >Contact.Preferred_Language__c</field><readable
     >true</readable></fieldPermissions>
 <fieldPermissions><editable>false</editable><field
