@@ -274,4 +274,18 @@ class NotificationServiceTest {
 
         verify(smsSender, never()).send(anyString(), anyString(), anyString());
     }
+
+    @Test
+    void aNumberRefusedForGoodIsRecordedWithoutRetry() {
+        LoanStatusEvent event = event("Approved", "maya@example.com", null, "0547000000", "Both");
+        doThrow(new SmsRejectedException("Pulseem refused SMS: KOSHER")).when(smsSender)
+                .send(anyString(), anyString(), anyString());
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        Notification sms = repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow();
+        assertThat(sms.getStatus()).isEqualTo(NotificationStatus.FAILED);
+        assertThat(sms.getLastError()).contains("KOSHER");
+        verify(mailSender).send(any(MimeMessagePreparator.class));
+    }
 }
