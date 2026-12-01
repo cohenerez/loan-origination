@@ -5,6 +5,7 @@ import java.time.Instant;
 
 public record NotificationView(
         String eventUuid,
+        String channel,
         String loanId,
         String newStatus,
         String status,
@@ -16,7 +17,7 @@ public record NotificationView(
         Instant sentAt) {
 
     static NotificationView of(Notification n) {
-        return new NotificationView(n.getEventUuid(), n.getLoanId(), n.getNewStatus(), n.getStatus().name(),
+        return new NotificationView(n.getEventUuid(), n.getChannel().name(), n.getLoanId(), n.getNewStatus(), n.getStatus().name(),
                 n.getRecipient(), n.getSubject(), n.getAttempts(), n.getLastError(), n.getCreatedAt(), n.getSentAt());
     }
 }

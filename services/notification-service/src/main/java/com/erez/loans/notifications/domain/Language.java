@@ -16,20 +16,17 @@ public enum Language {
         this.direction = direction;
     }
 
-    /** ISO 639-1 code, used for the email's Content-Language header and the HTML lang attribute. */
+
     public String code() {
         return code;
     }
 
-    /** Text direction for the HTML part: "ltr" or "rtl". */
+
     public String direction() {
         return direction;
     }
 
-    /**
-     * The applicant's language as sent by Salesforce. "iw" is Salesforce's own code for Hebrew;
-     * anything unknown or missing (events published before the field existed) falls back to English.
-     */
+
     public static Language fromCode(String code) {
         if (code == null) {
             return ENGLISH;

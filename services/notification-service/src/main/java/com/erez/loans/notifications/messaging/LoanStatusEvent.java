@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.math.BigDecimal;
 
 
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record LoanStatusEvent(
         String eventUuid,
@@ -13,6 +14,8 @@ public record LoanStatusEvent(
         BigDecimal amount,
         String applicantEmail,
         String applicantLanguage,
+        String applicantPhone,
+        String notificationChannel,
         String occurredAt,
         String replayId) {
 }

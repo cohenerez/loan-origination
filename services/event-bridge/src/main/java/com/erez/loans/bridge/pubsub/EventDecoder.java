@@ -11,7 +11,7 @@ import org.apache.avro.io.BinaryDecoder;
 import org.apache.avro.io.DatumReader;
 import org.apache.avro.io.DecoderFactory;
 
-/** Decodes Avro event payloads and maps LoanStatusChanged__e fields to {@link LoanStatusEvent}. */
+
 public class EventDecoder {
 
     public GenericRecord decode(byte[] payload, Schema schema) throws IOException {
@@ -28,8 +28,9 @@ public class EventDecoder {
                 text(record, "New_Status__c"),
                 decimal(record, "Amount__c"),
                 text(record, "Applicant_Email__c"),
-                // Missing from schemas published before the field existed: valueOf returns null
                 text(record, "Applicant_Language__c"),
+                text(record, "Applicant_Phone__c"),
+                text(record, "Notification_Channel__c"),
                 createdDate(record),
                 replayId);
     }

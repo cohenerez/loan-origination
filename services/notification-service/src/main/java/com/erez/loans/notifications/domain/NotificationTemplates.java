@@ -59,11 +59,7 @@ public class NotificationTemplates {
         });
     }
 
-    /**
-     * A loan reaches Submitted in three ways, and only two of them concern the customer:
-     * the customer submits it (from Draft), a loan officer returns it for changes (from Pending_Approval),
-     * or scoring failed and the system will retry (from Scoring), which must not repeat the receipt email.
-     */
+
     private EmailMessage submitted(String oldStatus, String amount, String reference, Language language) {
         return switch (oldStatus == null ? "" : oldStatus) {
             case "", "Draft" -> message(language,
@@ -82,6 +78,45 @@ public class NotificationTemplates {
                             + " לפני שניתן יהיה להמשיך. ניצור איתך קשר בקרוב.");
             default -> null;
         };
+    }
+
+
+    public Optional<SmsMessage> smsForEvent(LoanStatusEvent event) {
+        Language language = Language.fromCode(event.applicantLanguage());
+        String amount = formatAmount(event.amount(), language);
+        String reference = reference(event.loanId());
+        String status = event.newStatus() == null ? "" : event.newStatus();
+        String oldStatus = event.oldStatus() == null ? "" : event.oldStatus();
+        return Optional.ofNullable(switch (status) {
+            case "Submitted" -> switch (oldStatus) {
+                case "", "Draft" -> sms(language,
+                        "we received your loan application " + reference + " for " + amount + ". We'll update you soon.",
+                        "קיבלנו את בקשת ההלוואה " + reference + " בסך " + amount + ". נעדכן בקרוב.");
+                case "Pending_Approval" -> sms(language,
+                        "your loan application " + reference + " needs a few changes. Your loan officer will contact you.",
+                        "נדרשים כמה עדכונים בבקשה " + reference + ". נציג ההלוואות ייצור איתך קשר.");
+                default -> null;
+            };
+            case "Pending_Approval" -> sms(language,
+                    "your application " + reference + " passed the credit check and is with our approval team.",
+                    "הבקשה " + reference + " עברה את בדיקת האשראי ונמצאת אצל צוות האישורים.");
+            case "Approved" -> sms(language,
+                    "congratulations! Your loan " + reference + " for " + amount + " is approved.",
+                    "ברכות! ההלוואה " + reference + " בסך " + amount + " אושרה.");
+            case "Rejected" -> sms(language,
+                    "an update on your application " + reference + " was sent to your email. Your loan officer can explain it.",
+                    "עדכון לגבי הבקשה " + reference + " נשלח לדוא\"ל שלך. נציג ההלוואות ישמח להסביר.");
+            case "Funded" -> sms(language,
+                    "the funds for loan " + reference + " (" + amount + ") were released to your account.",
+                    "כספי ההלוואה " + reference + " (" + amount + ") הועברו לחשבונך.");
+            default -> null;
+        });
+    }
+
+    private SmsMessage sms(Language language, String text, String hebrewText) {
+        return language == Language.HEBREW
+                ? new SmsMessage(bankNameHebrew + ": " + hebrewText, Language.HEBREW)
+                : new SmsMessage(bankName + ": " + text, Language.ENGLISH);
     }
 
     private EmailMessage message(Language language, String subject, String text,

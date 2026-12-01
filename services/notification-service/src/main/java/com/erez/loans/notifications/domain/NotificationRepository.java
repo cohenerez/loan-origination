@@ -7,7 +7,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface NotificationRepository extends JpaRepository<Notification, UUID> {
 
-    Optional<Notification> findByEventUuid(String eventUuid);
+    Optional<Notification> findByEventUuidAndChannel(String eventUuid, Channel channel);
+
+
+    default Optional<Notification> findByEventUuid(String eventUuid) {
+        return findByEventUuidAndChannel(eventUuid, Channel.EMAIL);
+    }
 
     List<Notification> findByLoanIdOrderByCreatedAtDesc(String loanId);
 

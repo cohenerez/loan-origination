@@ -28,21 +28,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.actuate.health.Health;
 import org.springframework.boot.actuate.health.HealthIndicator;
 
-/**
- * Long-lived Pub/Sub API subscription to LoanStatusChanged__e.
- *
- * <ul>
- *   <li>Resumes from the last saved replay ID (CUSTOM) or starts at LATEST the first time.</li>
- *   <li>Flow control: asks for {@code batchSize} events and asks again when Salesforce has none left
- *       pending.</li>
- *   <li>At-least-once: the replay ID is saved only after Kafka acknowledged the event. If forwarding
- *       fails, the stream is cancelled and reopened from the last saved replay ID, so the event is
- *       delivered again. Consumers drop duplicates by event UUID.</li>
- *   <li>Reconnects after any stream error, and logs in again when the token was rejected.</li>
- * </ul>
- *
- * <p>Started and stopped by {@code LeaderElection}: only the instance holding the leader lock subscribes.
- */
+
 public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
 
     private static final Logger log = LoggerFactory.getLogger(LoanEventSubscriber.class);
@@ -86,9 +72,9 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
         this.reconnectDelay = reconnectDelay;
     }
 
-    // ---------- lifecycle ----------
 
-    /** Opens the subscription (called when this instance becomes leader). */
+
+
     public synchronized void start() {
         if (running) {
             return;
@@ -97,7 +83,7 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
         subscribe();
     }
 
-    /** Closes the subscription (called when this instance loses leadership); can be started again. */
+
     public synchronized void stop() {
         if (!running) {
             return;
@@ -127,7 +113,7 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
         return forwarded.get();
     }
 
-    // ---------- subscription ----------
+
 
     synchronized void subscribe() {
         if (!running) {
@@ -168,7 +154,7 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
         }
     }
 
-    /** Forwards one event; returns false if it could not be forwarded. */
+
     private boolean forward(ConsumerEvent consumerEvent) {
         try {
             Schema schema = schemas.get(consumerEvent.getEvent().getSchemaId());
@@ -193,7 +179,7 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
 
     private final class ResponseObserver implements StreamObserver<FetchResponse> {
 
-        /** Callbacks from a stream that has since been replaced are ignored. */
+
         private final long streamGeneration;
 
         ResponseObserver(long streamGeneration) {
@@ -222,8 +208,7 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
                 }
             }
             if (response.getEventsCount() == 0 && !response.getLatestReplayId().isEmpty()) {
-                // Keepalive: nothing new, but the position moved on
-                replayStore.save(response.getLatestReplayId());
+                 replayStore.save(response.getLatestReplayId());
             }
             if (response.getPendingNumRequested() == 0) {
                 requestMore();
@@ -256,7 +241,7 @@ public class LoanEventSubscriber implements HealthIndicator, AutoCloseable {
         }
     }
 
-    // ---------- health ----------
+
 
     @Override
     public Health health() {

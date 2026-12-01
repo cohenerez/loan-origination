@@ -101,6 +101,25 @@ spec:
                   name: loan-secrets
                   key: MAIL_FROM
                   optional: true
+            # SMS: SMS_PROVIDER=pulseem turns it on; without it, email only
+            - name: SMS_PROVIDER
+              valueFrom:
+                secretKeyRef:
+                  name: loan-secrets
+                  key: SMS_PROVIDER
+                  optional: true
+            - name: PULSEEM_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: loan-secrets
+                  key: PULSEEM_API_KEY
+                  optional: true
+            - name: PULSEEM_FROM_NUMBER
+              valueFrom:
+                secretKeyRef:
+                  name: loan-secrets
+                  key: PULSEEM_FROM_NUMBER
+                  optional: true
           startupProbe:
             httpGet:
               path: /actuator/health/liveness

@@ -37,6 +37,11 @@ final class TestEvents {
 
     static byte[] payload(String loanId, String oldStatus, String newStatus, Double amount, String email,
                           String language, String uuid) {
+        return payload(loanId, oldStatus, newStatus, amount, email, language, null, null, uuid);
+    }
+
+    static byte[] payload(String loanId, String oldStatus, String newStatus, Double amount, String email,
+                          String language, String phone, String channel, String uuid) {
         Schema schema = schema();
         GenericRecord record = new GenericData.Record(schema);
         record.put("CreatedDate", CREATED_DATE);
@@ -47,6 +52,8 @@ final class TestEvents {
         record.put("Amount__c", amount);
         record.put("Applicant_Email__c", email);
         record.put("Applicant_Language__c", language);
+        record.put("Applicant_Phone__c", phone);
+        record.put("Notification_Channel__c", channel);
         record.put("Event_Uuid__c", uuid);
         try {
             ByteArrayOutputStream out = new ByteArrayOutputStream();

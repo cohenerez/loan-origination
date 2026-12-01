@@ -16,7 +16,8 @@ class EventDecoderTest {
     @Test
     void decodesAndMapsAllFields() throws Exception {
         byte[] payload = TestEvents.payload("a01di00001O3s0jAAB", "Scoring", "Pending_Approval",
-                150000.0, "dana.levi@example.com", "he", "6f1c2e7a-0b7e-4c1d-9a51-3f0a8c2d1e44");
+                150000.0, "dana.levi@example.com", "he", "054-7000000", "Both",
+                "6f1c2e7a-0b7e-4c1d-9a51-3f0a8c2d1e44");
 
         GenericRecord record = decoder.decode(payload, TestEvents.schema());
         LoanStatusEvent event = decoder.toLoanEvent(record, "cmVwbGF5");
@@ -27,6 +28,8 @@ class EventDecoderTest {
         assertThat(event.amount()).isEqualByComparingTo("150000");
         assertThat(event.applicantEmail()).isEqualTo("dana.levi@example.com");
         assertThat(event.applicantLanguage()).isEqualTo("he");
+        assertThat(event.applicantPhone()).isEqualTo("054-7000000");
+        assertThat(event.notificationChannel()).isEqualTo("Both");
         assertThat(event.eventUuid()).isEqualTo("6f1c2e7a-0b7e-4c1d-9a51-3f0a8c2d1e44");
         assertThat(event.occurredAt()).isEqualTo(Instant.ofEpochMilli(TestEvents.CREATED_DATE).toString());
         assertThat(event.replayId()).isEqualTo("cmVwbGF5");
@@ -42,6 +45,8 @@ class EventDecoderTest {
         assertThat(event.amount()).isNull();
         assertThat(event.applicantEmail()).isNull();
         assertThat(event.applicantLanguage()).isNull();
+        assertThat(event.applicantPhone()).isNull();
+        assertThat(event.notificationChannel()).isNull();
     }
 
     @Test

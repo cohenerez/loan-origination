@@ -23,7 +23,7 @@ class NotificationTemplatesTest {
 
     private static LoanStatusEvent event(String oldStatus, String newStatus, String language) {
         return new LoanStatusEvent("u-1", "a01di00001O3s0jAAB", oldStatus, newStatus,
-                new BigDecimal("150000"), "dana@example.com", language, null, null);
+                new BigDecimal("150000"), "dana@example.com", language, "0547000000", "Both", null, null);
     }
 
     @Test
@@ -131,5 +131,44 @@ class NotificationTemplatesTest {
     void referenceIsTheEndOfTheRecordId() {
         assertThat(NotificationTemplates.reference("a01di00001O3s0jAAB")).isEqualTo("#S0JAAB");
         assertThat(NotificationTemplates.formatAmount(null)).isEqualTo("your requested amount");
+    }
+
+    @Test
+    void smsStartsWithTheBankAndCarriesTheReference() {
+        SmsMessage sms = templates.smsForEvent(event("Pending_Approval", "Approved")).orElseThrow();
+
+        assertThat(sms.language()).isEqualTo(Language.ENGLISH);
+        assertThat(sms.text()).isEqualTo("Erez Bank: congratulations! Your loan #S0JAAB for $150,000 is approved.");
+    }
+
+    @Test
+    void hebrewApplicantsGetHebrewSms() {
+        SmsMessage sms = templates.smsForEvent(event("Approved", "Funded", "he")).orElseThrow();
+
+        assertThat(sms.language()).isEqualTo(Language.HEBREW);
+        assertThat(sms.text()).isEqualTo("בנק ארז: כספי ההלוואה #S0JAAB ($150,000) הועברו לחשבונך.");
+    }
+
+    @Test
+    void everyCustomerFacingStatusHasAnSmsInBothLanguages() {
+        for (String status : new String[] {"Submitted", "Pending_Approval", "Approved", "Rejected", "Funded"}) {
+            for (String language : new String[] {"en", "he"}) {
+                SmsMessage sms = templates.smsForEvent(event("Draft", status, language)).orElseThrow();
+                assertThat(sms.text()).as(status + "/" + language).contains("#S0JAAB")
+                        .startsWith("he".equals(language) ? "בנק ארז: " : "Erez Bank: ");
+                // Long messages are split and billed per part; keep each one to at most two parts
+                assertThat(sms.text().length()).as(status + "/" + language).isLessThanOrEqualTo(134);
+            }
+        }
+    }
+
+    @Test
+    void smsFollowsTheSameSubmittedRulesAsEmail() {
+        assertThat(templates.smsForEvent(event("Draft", "Submitted")).orElseThrow().text())
+                .contains("we received your loan application");
+        assertThat(templates.smsForEvent(event("Pending_Approval", "Submitted")).orElseThrow().text())
+                .contains("needs a few changes");
+        assertThat(templates.smsForEvent(event("Scoring", "Submitted"))).isEmpty();
+        assertThat(templates.smsForEvent(event("Submitted", "Scoring"))).isEmpty();
     }
 }

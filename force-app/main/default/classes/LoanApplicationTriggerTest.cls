@@ -1,7 +1,3 @@
-/**
- * Tests run as a dedicated Loan Officer user (Standard User + Loan_Officer permission set),
- * so results don't depend on who runs them or on the running user's profile FLS.
- */
 @IsTest
 private class LoanApplicationTriggerTest {
   private static final String OFFICER_USERNAME =
@@ -109,6 +105,37 @@ private class LoanApplicationTriggerTest {
       Assert.areEqual(
         'he',
         LoanEventPublisher.published[0].Applicant_Language__c
+      );
+    }
+  }
+
+  @IsTest
+  static void eventCarriesTheMobileNumberAndChannel() {
+    System.runAs(officer()) {
+      update new Contact(
+        Id = applicantId(),
+        MobilePhone = '054-7000000',
+        Notification_Channel__c = 'Both'
+      );
+      Loan_Application__c loan = newLoan();
+
+      Test.startTest();
+      insert loan;
+      Test.stopTest();
+
+      LoanStatusChanged__e event = LoanEventPublisher.published[0];
+      Assert.areEqual('054-7000000', event.Applicant_Phone__c);
+      Assert.areEqual('Both', event.Notification_Channel__c);
+    }
+  }
+
+  @IsTest
+  static void newContactsAreNotifiedByEmail() {
+    System.runAs(officer()) {
+      Assert.areEqual(
+        'Email',
+        [SELECT Notification_Channel__c FROM Contact WHERE Id = :applicantId()]
+        .Notification_Channel__c
       );
     }
   }

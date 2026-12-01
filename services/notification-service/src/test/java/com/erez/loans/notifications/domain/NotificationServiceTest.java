@@ -3,6 +3,9 @@ package com.erez.loans.notifications.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
@@ -44,9 +47,13 @@ class NotificationServiceTest {
     @MockitoBean
     private JavaMailSender mailSender;
 
+    @MockitoBean
+    private SmsSender smsSender;
+
     @BeforeEach
-    void resetMail() {
-        reset(mailSender);
+    void resetSenders() {
+        reset(mailSender, smsSender);
+        when(smsSender.isConfigured()).thenReturn(true);
     }
 
     private static LoanStatusEvent event(String newStatus, String email) {
@@ -54,11 +61,16 @@ class NotificationServiceTest {
     }
 
     private static LoanStatusEvent event(String newStatus, String email, String language) {
-        return new LoanStatusEvent(UUID.randomUUID().toString(), "a01di00001O3s0jAAB", "Scoring", newStatus,
-                new BigDecimal("30000"), email, language, "2026-11-06T10:00:00Z", "cmVwbGF5");
+        return event(newStatus, email, language, null, null);
     }
 
-    /** Runs the preparator the service handed to the mail sender, as the real sender would. */
+    private static LoanStatusEvent event(String newStatus, String email, String language,
+                                         String phone, String channel) {
+        return new LoanStatusEvent(UUID.randomUUID().toString(), "a01di00001O3s0jAAB", "Scoring", newStatus,
+                new BigDecimal("30000"), email, language, phone, channel, "2026-11-06T10:00:00Z", "cmVwbGF5");
+    }
+
+
     private MimeMessage sentMessage() throws Exception {
         ArgumentCaptor<MimeMessagePreparator> preparator = ArgumentCaptor.forClass(MimeMessagePreparator.class);
         verify(mailSender).send(preparator.capture());
@@ -148,9 +160,118 @@ class NotificationServiceTest {
 
     @Test
     void malformedEventsAreIgnored() {
-        LoanStatusEvent noUuid = new LoanStatusEvent(null, "a01", null, "Approved", null, "x@example.com", null, null, null);
+        LoanStatusEvent noUuid = new LoanStatusEvent(null, "a01", null, "Approved", null, "x@example.com", null, null, null, null, null);
 
         assertThat(service.handle(noUuid)).isEqualTo(NotificationStatus.SKIPPED);
         verify(mailSender, never()).send(any(MimeMessagePreparator.class));
+    }
+
+    // ---------- SMS ----------
+
+    @Test
+    void withoutAChannelPreferenceOnlyEmailIsSent() {
+        LoanStatusEvent event = event("Approved", "noam@example.com", null, "0547000000", null);
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        verify(mailSender).send(any(MimeMessagePreparator.class));
+        verify(smsSender, never()).send(anyString(), anyString(), anyString());
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS)).isEmpty();
+    }
+
+    @Test
+    void smsOnlyApplicantsGetATextAndNoEmail() {
+        LoanStatusEvent event = event("Approved", "noam@example.com", null, "054-700 0000", "SMS");
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        verify(mailSender, never()).send(any(MimeMessagePreparator.class));
+        verify(smsSender).send("0547000000", "Erez Bank: congratulations! Your loan #S0JAAB for $30,000 is approved.",
+                event.eventUuid());
+        Notification sms = repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow();
+        assertThat(sms.getStatus()).isEqualTo(NotificationStatus.SENT);
+        assertThat(sms.getRecipient()).isEqualTo("0547000000");
+        assertThat(repository.findByEventUuid(event.eventUuid())).isEmpty();
+    }
+
+    @Test
+    void bothMeansAnEmailAndATextInTheApplicantsLanguage() {
+        LoanStatusEvent event = event("Funded", "yael@example.com", "he", "+972 54-700-0000", "Both");
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        verify(mailSender).send(any(MimeMessagePreparator.class));
+        verify(smsSender).send(eq("0547000000"), eq("בנק ארז: כספי ההלוואה #S0JAAB ($30,000) הועברו לחשבונך."),
+                eq(event.eventUuid()));
+        assertThat(repository.findByEventUuid(event.eventUuid()).orElseThrow().getStatus())
+                .isEqualTo(NotificationStatus.SENT);
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow().getStatus())
+                .isEqualTo(NotificationStatus.SENT);
+    }
+
+    @Test
+    void aDuplicateEventIsNotTextedTwice() {
+        LoanStatusEvent event = event("Approved", null, null, "0547000000", "SMS");
+
+        service.handle(event);
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        verify(smsSender, times(1)).send(anyString(), anyString(), anyString());
+    }
+
+    @Test
+    void aFailedTextIsRetriedWithoutEmailingAgain() {
+        LoanStatusEvent event = event("Approved", "maya@example.com", null, "0547000000", "Both");
+        doThrow(new SmsDeliveryException("Pulseem answered HTTP 503")).when(smsSender)
+                .send(anyString(), anyString(), anyString());
+
+        assertThatThrownBy(() -> service.handle(event)).isInstanceOf(NotificationDeliveryException.class)
+                .hasMessageContaining("text");
+        assertThat(repository.findByEventUuid(event.eventUuid()).orElseThrow().getStatus())
+                .isEqualTo(NotificationStatus.SENT);
+        Notification failed = repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow();
+        assertThat(failed.getStatus()).isEqualTo(NotificationStatus.FAILED);
+        assertThat(failed.getLastError()).contains("503");
+
+        reset(smsSender);
+        when(smsSender.isConfigured()).thenReturn(true);
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        verify(mailSender, times(1)).send(any(MimeMessagePreparator.class));
+        verify(smsSender, times(1)).send(anyString(), anyString(), anyString());
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow().getAttempts())
+                .isEqualTo(2);
+    }
+
+    @Test
+    void noMobileNumberMeansNoText() {
+        LoanStatusEvent event = event("Approved", null, null, "  ", "SMS");
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SKIPPED);
+
+        verify(smsSender, never()).send(anyString(), anyString(), anyString());
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow().getLastError())
+                .contains("no mobile number");
+    }
+
+    @Test
+    void withoutPulseemSettingsTextsAreSkippedNotFailed() {
+        when(smsSender.isConfigured()).thenReturn(false);
+        LoanStatusEvent event = event("Approved", null, null, "0547000000", "SMS");
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SKIPPED);
+
+        verify(smsSender, never()).send(anyString(), anyString(), anyString());
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow().getLastError())
+                .contains("not configured");
+    }
+
+    @Test
+    void internalStatusesAreNotTexted() {
+        LoanStatusEvent event = event("Scoring", null, null, "0547000000", "SMS");
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SKIPPED);
+
+        verify(smsSender, never()).send(anyString(), anyString(), anyString());
     }
 }
