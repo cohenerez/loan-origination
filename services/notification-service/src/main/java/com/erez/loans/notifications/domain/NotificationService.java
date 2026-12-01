@@ -125,6 +125,12 @@ public class NotificationService {
             repository.save(notification);
             log.info("Texted {} about loan {} ({})", phone, event.loanId(), event.newStatus());
             return NotificationStatus.SENT;
+        } catch (SmsRejectedException e) {
+            // Final: a retry cannot help, so the event is not retried and the email is unaffected
+            notification.failed(phone, null, e.getMessage());
+            repository.save(notification);
+            log.warn("SMS to {} about loan {} refused for good: {}", phone, event.loanId(), e.getMessage());
+            return NotificationStatus.FAILED;
         } catch (SmsDeliveryException e) {
             notification.failed(phone, null, e.getMessage());
             repository.save(notification);

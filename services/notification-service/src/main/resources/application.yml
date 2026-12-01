@@ -58,7 +58,7 @@ sms:
 
 # Pulseem settings, used when sms.provider=pulseem
 pulseem:
-  base-url: ${PULSEEM_BASE_URL:https://ui-api.pulseem.com}
+  base-url: ${PULSEEM_BASE_URL:https://api.pulseem.com}
   api-key: ${PULSEEM_API_KEY:}
   from-number: ${PULSEEM_FROM_NUMBER:}
   timeout: 10s

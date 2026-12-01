@@ -12,6 +12,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 import com.erez.loans.notifications.domain.SmsDeliveryException;
+import com.erez.loans.notifications.domain.SmsRejectedException;
 import java.time.Duration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -93,5 +94,82 @@ class PulseemSmsSenderTest {
                 Duration.ofSeconds(5)), RestClient.create()).isConfigured()).isFalse();
         assertThat(new PulseemSmsSender(new PulseemProperties("https://pulseem.test", "key", " ",
                 Duration.ofSeconds(5)), RestClient.create()).isConfigured()).isFalse();
+    }
+
+    @Test
+    void aSuccessfulRecipientResultIsASuccess() {
+        server.expect(requestTo("https://pulseem.test/api/v1/SmsApi/SendSms"))
+                .andRespond(withSuccess("{\"sendId\":\"x\",\"status\":\"Success\",\"error\":null,"
+                        + "\"count\":1,\"success\":1,\"failure\":0,"
+                        + "\"items\":[{\"toNumber\":\"0547000000\",\"reference\":\"event-5\",\"message\":\"SUCCESS\"}]}",
+                        MediaType.APPLICATION_JSON));
+
+        sender.send("0547000000", "text", "event-5");
+
+        server.verify();
+    }
+
+    @Test
+    void aBlockedOrInvalidNumberIsRefusedForGood() {
+        server.expect(requestTo("https://pulseem.test/api/v1/SmsApi/SendSms"))
+                .andRespond(withSuccess("{\"status\":\"Success\",\"count\":1,\"success\":0,\"failure\":1,"
+                        + "\"items\":[{\"toNumber\":\"0547000000\",\"reference\":\"event-6\","
+                        + "\"message\":\"INVALID_PHONE_NUMBER\"}]}", MediaType.APPLICATION_JSON));
+
+        assertThatThrownBy(() -> sender.send("0547000000", "text", "event-6"))
+                .isInstanceOf(SmsRejectedException.class)
+                .hasMessageContaining("INVALID_PHONE_NUMBER");
+    }
+
+    @Test
+    void aMissingBalanceCanBeRetried() {
+        server.expect(requestTo("https://pulseem.test/api/v1/SmsApi/SendSms"))
+                .andRespond(withSuccess("{\"status\":\"Success\",\"items\":[{\"toNumber\":\"0547000000\","
+                        + "\"reference\":\"event-7\",\"message\":\"NOT_ENOUGH_BALANCE\"}]}",
+                        MediaType.APPLICATION_JSON));
+
+        assertThatThrownBy(() -> sender.send("0547000000", "text", "event-7"))
+                .isInstanceOf(SmsDeliveryException.class)
+                .isNotInstanceOf(SmsRejectedException.class)
+                .hasMessageContaining("NOT_ENOUGH_BALANCE");
+    }
+
+    @Test
+    void aSendFailedWithAnInvalidNumberIsRefusedForGood() {
+        // The documented shape of a refused recipient
+        server.expect(requestTo("https://pulseem.test/api/v1/SmsApi/SendSms"))
+                .andRespond(withSuccess("{\"sendId\":\"xyzabc\",\"status\":\"Error\",\"error\":\"SEND_FAILED\","
+                        + "\"count\":1,\"success\":0,\"failure\":1,\"items\":[{\"toNumber\":\"0561111111\","
+                        + "\"reference\":\"event-8\",\"message\":\"INVALID_PHONE_NUMBER\"}]}",
+                        MediaType.APPLICATION_JSON));
+
+        assertThatThrownBy(() -> sender.send("0561111111", "text", "event-8"))
+                .isInstanceOf(SmsRejectedException.class)
+                .hasMessageContaining("INVALID_PHONE_NUMBER");
+    }
+
+    @Test
+    void aSenderTheAccountMayNotUseIsAFailureWithPulseemsReason() {
+        server.expect(requestTo("https://pulseem.test/api/v1/SmsApi/SendSms"))
+                .andRespond(withSuccess("{\"sendId\":\"s\",\"status\":\"Error\",\"error\":\"English letter are not "
+                        + "allowed in 'FromNumber' for this account\",\"count\":0,\"items\":[]}",
+                        MediaType.APPLICATION_JSON));
+
+        assertThatThrownBy(() -> sender.send("0547000000", "text", "event-9"))
+                .isInstanceOf(SmsDeliveryException.class)
+                .isNotInstanceOf(SmsRejectedException.class)
+                .hasMessageContaining("FromNumber");
+    }
+
+    @Test
+    void theDocumentedSuccessIsASuccess() {
+        server.expect(requestTo("https://pulseem.test/api/v1/SmsApi/SendSms"))
+                .andRespond(withSuccess("{\"sendId\":\"xyzabc\",\"status\":\"SUCCESS\",\"error\":null,\"count\":1,"
+                        + "\"success\":1,\"failure\":0,\"items\":[{\"toNumber\":\"972525447467\","
+                        + "\"reference\":\"event-10\",\"message\":\"SUCCESS\"}]}", MediaType.APPLICATION_JSON));
+
+        sender.send("972525447467", "text", "event-10");
+
+        server.verify();
     }
 }
