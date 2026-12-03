@@ -3,6 +3,7 @@ package com.erez.loans.notifications.messaging;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.verify;
 
 import com.erez.loans.notifications.domain.NotificationRepository;
@@ -10,6 +11,7 @@ import com.erez.loans.notifications.domain.NotificationStatus;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.IntStream;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -22,7 +24,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
+import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.listener.ConcurrentMessageListenerContainer;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
@@ -46,6 +50,9 @@ class LoanEventListenerIntegrationTest {
 
     @Autowired
     private NotificationRepository repository;
+
+    @Autowired
+    private KafkaListenerEndpointRegistry listeners;
 
     @MockitoBean
     private JavaMailSender mailSender;
@@ -71,6 +78,35 @@ class LoanEventListenerIntegrationTest {
                 assertThat(repository.findByEventUuid("it-uuid-1"))
                         .hasValueSatisfying(n -> assertThat(n.getStatus()).isEqualTo(NotificationStatus.SENT)));
         verify(mailSender).send(any(MimeMessagePreparator.class));
+    }
+
+    @Test
+    void handlesEachEventOnAVirtualThread() {
+        AtomicReference<Thread> listenerThread = new AtomicReference<>();
+        doAnswer(invocation -> {
+            listenerThread.set(Thread.currentThread());
+            return null;
+        }).when(mailSender).send(any(MimeMessagePreparator.class));
+        String json = """
+                {"eventUuid":"it-uuid-vt","loanId":"a01di00001O3s0kAAB","oldStatus":"Pending_Approval",
+                 "newStatus":"Approved","amount":45000,"applicantEmail":"dana@example.com",
+                 "occurredAt":"2026-12-01T10:00:00Z","replayId":"cmVwbGF5"}
+                """;
+
+        rawProducer().send("loan-events", "a01di00001O3s0kAAB", json);
+
+        // spring.threads.virtual.enabled makes the Kafka listener container run on virtual threads,
+        // so the blocking SMTP and SMS calls park a cheap virtual thread instead of a platform thread
+        await().atMost(Duration.ofSeconds(20)).untilAsserted(() -> assertThat(listenerThread.get()).isNotNull());
+        assertThat(listenerThread.get().isVirtual()).isTrue();
+    }
+
+    @Test
+    void oneConsumerPerPartition() {
+        assertThat(listeners.getListenerContainers())
+                .singleElement()
+                .isInstanceOfSatisfying(ConcurrentMessageListenerContainer.class,
+                        container -> assertThat(container.getConcurrency()).isEqualTo(3));
     }
 
     @Test

@@ -17,7 +17,6 @@ final class PhoneNumbers {
             return null;
         }
         if (digits.startsWith("972") && digits.length() >= 11) {
-            // People also write +972 054..., with the local 0 kept
             String national = digits.substring(3);
             return national.startsWith("0") ? national : "0" + national;
         }

@@ -145,7 +145,7 @@ src/main/resources/
 
 ## Running locally
 
-Prerequisites: Java 21, Maven 3.9+, Docker.
+Prerequisites: Java 25, Maven 3.9+, Docker.
 
 PostgreSQL comes from the shared compose file in [`services/`](..):
 

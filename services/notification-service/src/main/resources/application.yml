@@ -5,6 +5,9 @@ server:
 spring:
   application:
     name: notification-service
+  threads:
+    virtual:
+      enabled: true
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/notifications}
     username: ${DB_USERNAME:scoring}
@@ -15,6 +18,8 @@ spring:
       ddl-auto: validate
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    listener:
+      concurrency: ${KAFKA_LISTENER_CONCURRENCY:3}
     consumer:
       group-id: notification-service
       auto-offset-reset: earliest
@@ -26,13 +31,11 @@ spring:
         spring.json.use.type.headers: false
         spring.json.trusted.packages: com.erez.loans.notifications.messaging
     producer:
-      # Used only to publish failed events to the dead-letter topic
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
         spring.json.add.type.headers: false
   mail:
-    # Defaults fit Mailpit (no login, no TLS). For real delivery set the MAIL_* variables of an SMTP relay.
     host: ${MAIL_HOST:localhost}
     port: ${MAIL_PORT:1025}
     username: ${MAIL_USERNAME:}
@@ -51,12 +54,9 @@ notifications:
   bank-name: Erez Bank
   bank-name-hebrew: בנק ארז
 
-# Which SmsSender sends texts: none (default, email only) or pulseem. A new provider is a new SmsSender
-# class registered for its own value; the notification logic does not change.
 sms:
   provider: ${SMS_PROVIDER:none}
 
-# Pulseem settings, used when sms.provider=pulseem
 pulseem:
   base-url: ${PULSEEM_BASE_URL:https://api.pulseem.com}
   api-key: ${PULSEEM_API_KEY:}

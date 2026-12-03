@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
@@ -15,6 +16,9 @@ import static org.mockito.Mockito.verify;
 import com.erez.loans.notifications.messaging.LoanStatusEvent;
 import java.math.BigDecimal;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -204,6 +208,35 @@ class NotificationServiceTest {
         verify(smsSender).send(eq("0547000000"), eq("בנק ארז: כספי ההלוואה #S0JAAB ($30,000) הועברו לחשבונך."),
                 eq(event.eventUuid()));
         assertThat(repository.findByEventUuid(event.eventUuid()).orElseThrow().getStatus())
+                .isEqualTo(NotificationStatus.SENT);
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow().getStatus())
+                .isEqualTo(NotificationStatus.SENT);
+    }
+
+    @Test
+    void bothChannelsAreSentAtTheSameTime() {
+        LoanStatusEvent event = event("Approved", "noa@example.com", null, "0547000000", "Both");
+        // Each sender waits until the other one has started. Run one after the other, the first
+        // would time out; run in parallel, both meet at once.
+        CountDownLatch bothStarted = new CountDownLatch(2);
+        AtomicBoolean emailMetSms = new AtomicBoolean();
+        AtomicBoolean smsMetEmail = new AtomicBoolean();
+        doAnswer(invocation -> {
+            bothStarted.countDown();
+            emailMetSms.set(bothStarted.await(5, TimeUnit.SECONDS));
+            return null;
+        }).when(mailSender).send(any(MimeMessagePreparator.class));
+        doAnswer(invocation -> {
+            bothStarted.countDown();
+            smsMetEmail.set(bothStarted.await(5, TimeUnit.SECONDS));
+            return null;
+        }).when(smsSender).send(anyString(), anyString(), anyString());
+
+        assertThat(service.handle(event)).isEqualTo(NotificationStatus.SENT);
+
+        assertThat(emailMetSms).isTrue();
+        assertThat(smsMetEmail).isTrue();
+        assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.EMAIL).orElseThrow().getStatus())
                 .isEqualTo(NotificationStatus.SENT);
         assertThat(repository.findByEventUuidAndChannel(event.eventUuid(), Channel.SMS).orElseThrow().getStatus())
                 .isEqualTo(NotificationStatus.SENT);

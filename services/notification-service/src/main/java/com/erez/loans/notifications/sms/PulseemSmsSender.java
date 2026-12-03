@@ -28,7 +28,7 @@ public class PulseemSmsSender implements SmsSender {
 
     static final String SEND_SMS_PATH = "/api/v1/SmsApi/SendSms";
 
-    // Per-recipient results that a retry cannot change (Pulseem SendSms documentation)
+
     static final Set<String> PERMANENT_REFUSALS =
             Set.of("INVALID_PHONE_NUMBER", "BLOCKED", "KOSHER", "PALESTINIAN_AUTHORITY");
 
@@ -97,9 +97,7 @@ public class PulseemSmsSender implements SmsSender {
         log.debug("Pulseem accepted SMS {}: {}", reference, response);
     }
 
-    // Pulseem answers HTTP 200 also when it refuses: {"status": "SUCCESS" | "Error", "error",
-    // "items": [{"toNumber", "reference", "message"}]}. A refused recipient comes as status Error,
-    // error SEND_FAILED and the reason in its item, so the item is read first.
+
     private static void checkResponse(JsonNode response, String reference) {
         if (response == null) {
             throw new SmsDeliveryException("Pulseem answered with an empty body");
@@ -112,7 +110,7 @@ public class PulseemSmsSender implements SmsSender {
             }
             throw new SmsDeliveryException(message);
         }
-        // A request-level error without a recipient result: wrong key, sender not allowed, bad input
+
         String error = text(response.path("error"));
         String status = text(response.path("status"));
         if (error != null || (status != null && !"SUCCESS".equalsIgnoreCase(status))) {
