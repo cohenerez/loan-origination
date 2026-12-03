@@ -8,6 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.mail.MailException;
@@ -49,21 +52,48 @@ public class NotificationService {
         }
 
         Set<Channel> channels = Channel.fromPreference(event.notificationChannel());
+          List<NotificationStatus> results = channels.size() == 1
+                ? List.of(deliver(event, channels.iterator().next()))
+                : deliverInParallel(event, channels);
+        return results.contains(NotificationStatus.SENT) ? NotificationStatus.SENT : NotificationStatus.SKIPPED;
+    }
+
+    private NotificationStatus deliver(LoanStatusEvent event, Channel channel) {
+        return channel == Channel.EMAIL ? email(event) : sms(event);
+    }
+
+
+    private List<NotificationStatus> deliverInParallel(LoanStatusEvent event, Set<Channel> channels) {
+        List<Future<NotificationStatus>> futures;
+        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            futures = channels.stream()
+                    .map(channel -> executor.submit(() -> deliver(event, channel)))
+                    .toList();
+        }
+
         List<NotificationStatus> results = new ArrayList<>();
-        NotificationDeliveryException firstFailure = null;
-        for (Channel channel : channels) {
-            try {
-                results.add(channel == Channel.EMAIL ? email(event) : sms(event));
-            } catch (NotificationDeliveryException e) {
-                if (firstFailure == null) {
-                    firstFailure = e;
+        RuntimeException firstFailure = null;
+        for (Future<NotificationStatus> future : futures) {
+            switch (future.state()) {
+                case SUCCESS -> results.add(future.resultNow());
+                case FAILED -> {
+                    if (firstFailure == null) {
+                        firstFailure = asRuntime(future.exceptionNow());
+                    }
                 }
+                default -> throw new IllegalStateException("Channel task ended as " + future.state());
             }
         }
         if (firstFailure != null) {
             throw firstFailure;
         }
-        return results.contains(NotificationStatus.SENT) ? NotificationStatus.SENT : NotificationStatus.SKIPPED;
+        return results;
+    }
+
+    private static RuntimeException asRuntime(Throwable failure) {
+        return failure instanceof RuntimeException runtime
+                ? runtime
+                : new NotificationDeliveryException("Delivery failed: " + failure.getMessage(), failure);
     }
 
     private NotificationStatus email(LoanStatusEvent event) {

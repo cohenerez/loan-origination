@@ -5,6 +5,9 @@ server:
 spring:
   application:
     name: credit-scoring
+  threads:
+    virtual:
+      enabled: true # Tomcat requests run on virtual threads
   mvc:
     problemdetails:
       enabled: true
@@ -15,12 +18,12 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks the mapping matches
+      ddl-auto: validate # Flyway owns the schema; Hibernate only checks the mapping matches
   flyway:
     enabled: true
 
 scoring:
-  api-key: ${SCORING_API_KEY:}   # required; the app refuses to start when empty
+  api-key: ${SCORING_API_KEY:} # required; the app refuses to start when empty
   simulation:
     enabled: ${SCORING_SIMULATION_ENABLED:false}
     slow-delay: 15s

@@ -115,7 +115,7 @@ Deployment steps are in the [Kubernetes README](services/k8s/README.md); the mov
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Salesforce  | Apex (trigger handler, Queueable, callouts, invocable actions), Platform Events, Custom Metadata Types, Flow, Lightning App Builder, LWC, Agentforce (Agent Script), Permission Sets |
 | Integration | REST + Named / External Credentials, Salesforce Pub/Sub API (gRPC, Avro), OAuth 2.0 client credentials (External Client App), Apache Kafka (KRaft), SMTP via OCI Email Delivery      |
-| Backend     | Java 21, Spring Boot 3.5, Spring Data JPA, Spring JDBC, Spring Kafka, Spring Mail, Bean Validation, Actuator                                                                         |
+| Backend     | Java 25 (virtual threads), Spring Boot 3.5, Spring Data JPA, Spring JDBC, Spring Kafka, Spring Mail, Bean Validation, Actuator                                                       |
 | Data        | PostgreSQL 17 (one database per service), Flyway migrations                                                                                                                          |
 | Testing     | Apex tests with `System.runAs` and `HttpCalloutMock`, Jest for LWC, JUnit 5, MockMvc, `@DataJpaTest`, `@JdbcTest`, Embedded Kafka, H2 (PostgreSQL mode)                              |
 | Tooling     | Salesforce CLI, SFDX source format, IntelliJ IDEA + Illuminated Cloud 2, Docker, docker-compose, kubectl, Kustomize, Kafka UI, Mailpit, Cloudflare DNS, cloudflared, Git             |
@@ -291,6 +291,8 @@ headers, and Gmail files it under Updates, not spam.
 - **A dead-letter topic with an explicit name.** Poison messages never block a partition, keep their original bytes for investigation, and go to `loan-events.DLT` regardless of library defaults.
 - **A relay instead of a mail server.** Running mailcow or Postfix on the VM would need port 25 (blocked by Oracle), reverse DNS and several GB of RAM, and would still start with no sending reputation. A regional relay with SPF and DKIM on our own domain gets to the inbox with configuration only.
 - **The agent explains, Apex decides.** The Agentforce action `Diagnose Loan Application` works out why a loan is stuck in Apex, from the record, its last credit check and a live health check of the scoring service, and returns structured facts. The model only phrases them, so it can't invent a reason that isn't in the data. The query runs in user mode, so the agent never sees more than the user does.
+- **Virtual threads where the work is blocking.** The credit-scoring API and the notification service run on Java 25 virtual threads. Each request or Kafka message waits on PostgreSQL, SMTP or the SMS provider, so a slow call (like the scoring simulation's 15-second delay) parks a cheap virtual thread instead of holding a platform thread. Java 25 matters here: since JDK 24 (JEP 491), a virtual thread no longer pins its carrier thread inside `synchronized`. The event bridge stays on platform threads: it is a single gRPC stream with two dedicated threads, so it has nothing to gain. Database concurrency is still bounded by the HikariCP pool, which is what protects PostgreSQL.
+- **Parallel where order allows it.** The notification service runs one Kafka consumer per partition of `loan-events` (3). Events are keyed by loan ID, so one loan's events stay in order while different loans are handled at the same time. Within one event, a client who chose email and SMS gets both at once, one virtual thread per channel. The event takes as long as the slower channel, not the sum. Each channel has its own row and its own idempotency, so a failed SMS is retried without emailing again.
 - **Flyway owns the schema.** Hibernate only validates the mapping (`ddl-auto: validate`), so drift between the code and the database stops the app at startup.
 
 ---
@@ -300,7 +302,7 @@ headers, and Gmail files it under Updates, not spam.
 ### Prerequisites
 
 - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) and a free [Developer Edition org](https://developer.salesforce.com/signup)
-- Java 21, Maven 3.9+, Docker
+- Java 25, Maven 3.9+, Docker
 
 ### Salesforce
 
