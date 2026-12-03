@@ -14,7 +14,7 @@ import org.springframework.context.SmartLifecycle;
 
 public class LeaderElection implements SmartLifecycle, HealthIndicator {
 
-    /** What happens when this instance gains or loses leadership. */
+
     public interface Listener {
         void onElected();
 
@@ -71,7 +71,7 @@ public class LeaderElection implements SmartLifecycle, HealthIndicator {
         return leader;
     }
 
-    /** One election round. Package-private so tests can drive it without timing. */
+
     synchronized void tick() {
         try {
             if (leader) {
@@ -96,7 +96,7 @@ public class LeaderElection implements SmartLifecycle, HealthIndicator {
 
     @Override
     public Health health() {
-        // A standby is healthy too: it is ready to take over
+
         Health.Builder builder = Health.up().withDetail("role", leader ? "leader" : "standby");
         if (leaderSince != null) {
             builder.withDetail("leaderSince", leaderSince.toString());

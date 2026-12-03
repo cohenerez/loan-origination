@@ -10,10 +10,28 @@ import java.math.BigDecimal;
 
 
 public record CreditScoreRequest(
-        @NotBlank @Size(max = 64) String requestId,
-        @NotBlank @Size(max = 18) String loanId,
-        @NotNull @DecimalMin(value = "0.01") BigDecimal amount,
-        @NotNull @Min(6) @Max(360) Integer termMonths,
-        @NotNull @DecimalMin(value = "0.01") BigDecimal monthlyIncome,
-        @Size(max = 40) String purpose) {
+
+        @NotBlank
+        @Size(max = 64)
+        String requestId,
+
+        @NotBlank
+        @Size(max = 18)
+        String loanId,
+
+        @NotNull
+        @DecimalMin(value = "0.01")
+        BigDecimal amount,
+
+        @NotNull
+        @Min(6)
+        @Max(360)
+        Integer termMonths,
+
+        @NotNull
+        @DecimalMin(value = "0.01")
+        BigDecimal monthlyIncome,
+        @Size(max = 40)
+        String purpose
+) {
 }

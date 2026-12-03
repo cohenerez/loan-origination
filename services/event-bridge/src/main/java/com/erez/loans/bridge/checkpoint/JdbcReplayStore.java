@@ -8,13 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/**
- * Keeps the replay ID in PostgreSQL, so it survives the loss of a container or a whole server and is
- * shared by every bridge instance: whichever instance becomes leader resumes from the same position.
- *
- * <p>Only the leader writes, so a plain update-then-insert is enough; no upsert syntax is needed,
- * which also keeps the SQL portable for the H2 tests.
- */
+
 public class JdbcReplayStore implements ReplayStore {
 
     private final JdbcTemplate jdbc;

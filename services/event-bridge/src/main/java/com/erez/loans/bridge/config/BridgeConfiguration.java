@@ -29,8 +29,7 @@ public class BridgeConfiguration {
 
     @Bean
     public NewTopic loanEventsTopic(BridgeProperties properties) {
-        // Keyed by loan ID: 3 partitions allow parallel consumers while keeping each loan's events in order
-        return TopicBuilder.name(properties.kafkaTopic()).partitions(3).replicas(1).build();
+            return TopicBuilder.name(properties.kafkaTopic()).partitions(3).replicas(1).build();
     }
 
     @Bean
@@ -40,10 +39,11 @@ public class BridgeConfiguration {
 
     @Bean
     public EventDecoder eventDecoder() {
+
         return new EventDecoder();
     }
 
-    @Bean // ManagedChannel.shutdown() is called on close
+    @Bean
     @ConditionalOnProperty(name = "bridge.subscription-enabled", havingValue = "true", matchIfMissing = true)
     public ManagedChannel pubSubChannel(BridgeProperties properties) {
         return ManagedChannelBuilder
@@ -53,7 +53,7 @@ public class BridgeConfiguration {
                 .build();
     }
 
-    @Bean // close() is called on shutdown
+    @Bean
     @ConditionalOnProperty(name = "bridge.subscription-enabled", havingValue = "true", matchIfMissing = true)
     public LoanEventSubscriber loanEventSubscriber(ManagedChannel channel, SessionProvider sessions, EventDecoder decoder,
                                                    EventSink sink, ReplayStore replayStore, BridgeProperties properties) {
@@ -73,7 +73,7 @@ public class BridgeConfiguration {
                 : new AlwaysLeaderLock();
     }
 
-    /** Only the instance holding the lock subscribes; the others wait as standby. */
+
     @Bean
     @ConditionalOnProperty(name = "bridge.subscription-enabled", havingValue = "true", matchIfMissing = true)
     public LeaderElection leaderElection(LeaderLock lock, LoanEventSubscriber subscriber, BridgeProperties properties) {

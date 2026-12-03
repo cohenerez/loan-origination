@@ -51,12 +51,12 @@ public class CreditScoreService {
                 request.requestId(), request.loanId(), request.amount(), request.termMonths(),
                 request.monthlyIncome(), request.purpose(), result.score(), result.riskTier(),
                 result.monthlyPayment(), result.debtToIncome(), result.reasons(), MODEL_VERSION,
-                // Database timestamps keep microseconds; truncating keeps replays byte-identical
                 Instant.now(clock).truncatedTo(ChronoUnit.MICROS));
         try {
             return toResponse(repository.saveAndFlush(record));
         } catch (DataIntegrityViolationException e) {
-            // A concurrent retry with the same requestId inserted first; return its result
+
+
             return repository.findByRequestId(request.requestId())
                     .map(existing -> replay(existing, request))
                     .orElseThrow(() -> e);
