@@ -391,7 +391,10 @@ Then submit a loan that has an applicant email and follow it in Kafka UI and Mai
 - [x] Migration to Kubernetes (k3s) on the same VM, with no data loss
 - [x] Real email delivery: OCI Email Delivery on a custom domain with SPF, DKIM and DMARC
 - [x] CI with GitHub Actions: ESLint, Jest and Maven tests on every push; Apex validation when an org is connected
-- [ ] Hebrew translation (Custom Labels, Translation Workbench, RTL)
+- [x] Hebrew translation (Custom Labels, Translation Workbench, RTL), with a per-officer language toggle and the agent answering in Hebrew
+- [x] Client notifications in the client's own language (English/Hebrew emails and SMS)
+- [x] SMS notifications through Pulseem, provider chosen by configuration (`SMS_PROVIDER`)
+- [x] Java 25 virtual threads, one Kafka consumer per partition, email and SMS sent in parallel
 
 ---
 
